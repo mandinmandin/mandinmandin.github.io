@@ -333,23 +333,20 @@
     0% { transform: translate(0, 0) scale(1); }
     100% { transform: translate(260px, -120px) scale(1.4); }
   }
-  /* Moving page background */
+  /* Fixed full-page kangkong. Oversized so the slow pan and zoom never shows an edge. */
   body::before {
     content: "";
     position: fixed;
-    inset: -20%;
+    inset: -22%;
     z-index: -1;
     pointer-events: none;
-    background:
-      radial-gradient(circle at 20% 25%, var(--wash-a) 0, transparent 32%),
-      radial-gradient(circle at 80% 35%, var(--wash-b) 0, transparent 30%),
-      radial-gradient(circle at 45% 80%, var(--wash-c) 0, transparent 34%);
-    animation: page-drift 12s ease-in-out infinite alternate;
+    background: #123024 url("kangkong.jpg") center center / cover no-repeat;
+    animation: kangkong-drift 18s ease-in-out infinite alternate;
+    animation-delay: -9s;
   }
-  @keyframes page-drift {
-    0% { transform: translate(0, 0) rotate(0deg); }
-    50% { transform: translate(12%, -8%) rotate(15deg); }
-    100% { transform: translate(-10%, 10%) rotate(-12deg); }
+  @keyframes kangkong-drift {
+    0% { transform: scale(1.08) translate3d(-2.6%, 1.4%, 0); }
+    100% { transform: scale(1.18) translate3d(2.6%, -1.6%, 0); }
   }
   .hero-inner {
     position: relative;
@@ -754,6 +751,14 @@
     font-size: 0.88rem;
     padding: 8px 16px 48px;
   }
+  footer p {
+    display: inline-block;
+    margin: 0;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    box-shadow: var(--shadow-sm);
+  }
   footer a { color: var(--teal); font-weight: 600; text-decoration: none; }
   footer a:hover { text-decoration: underline; }
 
@@ -794,15 +799,13 @@
     html { scroll-behavior: auto; }
     .reveal { opacity: 1; transform: none; transition: none; }
     .btn, .chevron, .downloads-chevron, .tab { transition: none; }
+    body::before { animation: none; transform: none; inset: 0; }
   }
-  /* Ocean hero background */
-  .hero-video {
-    position: absolute; inset: 0; width: 100%; height: 100%;
-    object-fit: cover; object-position: center; z-index: 0; pointer-events: none;
-  }
+  /* The hero scrim sits on the same fixed kangkong layer as the rest of the page. */
+  .hero { background: transparent; animation: none; }
   .hero-shade {
     position: absolute; inset: 0; z-index: 1; pointer-events: none;
-    background: linear-gradient(180deg, rgba(4, 22, 40, 0.55) 0%, rgba(6, 28, 48, 0.36) 55%, rgba(3, 16, 32, 0.64) 100%);
+    background: linear-gradient(180deg, rgba(4, 22, 40, 0.58) 0%, rgba(6, 28, 48, 0.42) 46%, rgba(3, 16, 32, 0.46) 74%, rgba(3, 16, 32, 0) 100%);
   }
   .hero::before, .hero::after { display: none; }
   .hero .hero-inner { position: relative; z-index: 2; }
@@ -1105,14 +1108,14 @@
     display: flex;
     align-items: flex-end;
     color: #fff;
-    background: #0b2a4a url("ocean.jpg") center 42% / cover no-repeat;
+    background: transparent;
     overflow: hidden;
   }
   .panel-banner::before {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(4, 22, 40, 0.25) 0%, rgba(3, 16, 32, 0.78) 100%);
+    background: linear-gradient(180deg, rgba(4, 22, 40, 0.28) 0%, rgba(3, 16, 32, 0.72) 68%, rgba(3, 16, 32, 0.40) 86%, rgba(3, 16, 32, 0) 100%);
   }
   .panel-banner-inner {
     position: relative;
@@ -1403,7 +1406,6 @@
 <main id="main">
   <section class="panel" id="about" role="tabpanel" aria-labelledby="tab-about">
     <section class="hero" id="top">
-      <img class="hero-video" src="ocean.jpg" alt="" aria-hidden="true">
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="hero-inner">
         <div class="avatar-wrap">

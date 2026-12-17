@@ -22,7 +22,7 @@ The Connect with me form posts to FormSubmit through a random alias (`ENDPOINT` 
 
 Keep the current site behavior intact unless the task asks to change it. That includes:
 
-- Hero background photo `ocean.jpg` (the page wash is a pale ocean in light mode and a deep ocean in dark mode). `maple-leaf.jpg`, `bananas.jpg`, `skyline.mp4`, and `skyline-poster.jpg` stay in the repo and are not shown; do not delete them unless asked
+- Full-page background photo `kangkong.jpg`. It is a fixed layer behind every tab, with a slow drift and zoom, and it stays still when the visitor prefers reduced motion. The About hero and the other tab banners keep a dark scrim so the white titles stay readable. Content cards stay opaque. `ocean.jpg`, `maple-leaf.jpg`, `bananas.jpg`, `skyline.mp4`, and `skyline-poster.jpg` stay in the repo and are not shown; do not delete them unless asked
 - Headshot `photo.jpg`
 - LinkedIn, Instagram, and X links
 - Connect on Discord button. `DISCORD_URL` (empty) and `DISCORD_USERNAME` (`kangkong`) live in the EASY EDITS block in `index.html`. A real http(s) URL opens in a new tab. With an empty URL, the button shows “Add me on Discord: ” plus the username and copies that username. If both are empty, it shows “Discord coming soon” and does not navigate. Do not invent a discord.com link, invite, or user id
@@ -36,7 +36,7 @@ Do not delete backup or preview files if any are added later. None are in the re
 
 When a cached file changes, bump `CACHE_VERSION` in `sw.js` in the same change.
 
-Cached files are the `PRECACHE` list: `index.html`, `photo.jpg`, `ocean.jpg`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`, `favicon-32.png`, and `manifest.webmanifest`. `skyline.mp4` is not cached. A docs-only edit does not need a version bump.
+Cached files are the `PRECACHE` list: `index.html`, `photo.jpg`, `kangkong.jpg`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`, `favicon-32.png`, and `manifest.webmanifest`. `skyline.mp4` is not cached. A docs-only edit does not need a version bump.
 
 ## Verify
 
