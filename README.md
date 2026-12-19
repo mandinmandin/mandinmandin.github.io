@@ -13,7 +13,7 @@ The page includes:
 - A headshot, `photo.jpg`.
 - Links to [LinkedIn](https://www.linkedin.com/in/kmandin), [Instagram](https://www.instagram.com/k9kvn), [X](https://x.com/kevmandin), and [YouTube](https://www.youtube.com/@BCLife-ky), plus a **Connect Discord** button. `DISCORD_URL` and `DISCORD_USERNAME` are in the EASY EDITS block at the top of the page script in `index.html`. Leave `DISCORD_URL` empty: the button then shows “Connect Discord” and copies `DISCORD_USERNAME` (`kangkong`), with a short “Copied!” confirmation. A real http(s) URL opens in a new tab instead. Discord has no username-only profile URL, so do not invent a discord.com link, invite, or user id. If both values are empty, the button still shows “Connect Discord”, then “Discord coming soon”, and does not navigate. The same button is on the About hero and on the Connect tab.
 - An **Install app** button, shown when the browser fires the install prompt, and a short iPhone hint that explains Share → Add to Home Screen.
-- A **Connect with me** popup. It asks for a name and email and posts them to FormSubmit. The endpoint is a random FormSubmit alias, so Kevin's email address stays off the page and out of the source. Keep that alias. After a successful submit the popup stays hidden; Skip hides it for 7 days. The Connect tab has a button that opens the same popup.
+- A **Connect with me if you like bananas** popup. It asks for a name and email and posts them to FormSubmit. The endpoint is a random FormSubmit alias, so Kevin's email address stays off the page and out of the source. Keep that alias. After a successful submit the popup stays hidden; Skip hides it for 7 days. The Connect tab has a button that opens the same popup.
 
 ### Tabs
 
