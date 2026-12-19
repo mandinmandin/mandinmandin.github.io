@@ -333,20 +333,26 @@
     0% { transform: translate(0, 0) scale(1); }
     100% { transform: translate(260px, -120px) scale(1.4); }
   }
-  /* Fixed full-page kangkong. Oversized so the slow pan and zoom never shows an edge. */
+  /* Fixed full-page bananas. bananas-field.jpg is the packed bananas.jpg photo
+     extended into a tall field, fitted to the full width so desktop and phones
+     both show dozens of bananas. Oversized so the slow pan never shows an edge. */
   body::before {
     content: "";
     position: fixed;
-    inset: -22%;
+    inset: -18%;
     z-index: -1;
     pointer-events: none;
-    background: #123024 url("kangkong.jpg") center center / cover no-repeat;
-    animation: kangkong-drift 18s ease-in-out infinite alternate;
+    background-color: #d4b02a;
+    background-image: url("bananas-field.jpg");
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: 100% auto;
+    animation: banana-drift 18s ease-in-out infinite alternate;
     animation-delay: -9s;
   }
-  @keyframes kangkong-drift {
-    0% { transform: scale(1.08) translate3d(-2.6%, 1.4%, 0); }
-    100% { transform: scale(1.18) translate3d(2.6%, -1.6%, 0); }
+  @keyframes banana-drift {
+    0% { transform: scale(1.04) translate3d(-1.8%, 1%, 0); }
+    100% { transform: scale(1.1) translate3d(1.8%, -1.2%, 0); }
   }
   .hero-inner {
     position: relative;
@@ -801,7 +807,7 @@
     .btn, .chevron, .downloads-chevron, .tab { transition: none; }
     body::before { animation: none; transform: none; inset: 0; }
   }
-  /* The hero scrim sits on the same fixed kangkong layer as the rest of the page. */
+  /* The hero scrim sits on the same fixed banana layer as the rest of the page. */
   .hero { background: transparent; animation: none; }
   .hero-shade {
     position: absolute; inset: 0; z-index: 1; pointer-events: none;
@@ -1436,7 +1442,7 @@
             <!-- Discord: DISCORD_USERNAME and DISCORD_URL in the EASY EDITS block. An empty URL copies the username. A real http(s) URL opens that link instead. -->
             <a class="btn btn-discord" id="discord-link" data-discord-link role="button" tabindex="0">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.09.09 0 0 0-.07.03c-.18.33-.39.76-.53 1.09a16.1 16.1 0 0 0-4.8 0c-.14-.34-.35-.76-.54-1.09-.01-.02-.04-.03-.07-.03-1.5.26-2.93.71-4.27 1.33-.01 0-.02.01-.03.02-2.72 4.07-3.47 8.03-3.1 11.95 0 .02.01.04.03.05 1.8 1.32 3.53 2.12 5.24 2.65.03.01.06 0 .07-.02.4-.55.76-1.13 1.07-1.74.02-.04 0-.08-.04-.09-.57-.22-1.11-.48-1.64-.78-.04-.02-.04-.08-.01-.11.11-.08.22-.17.33-.25.02-.02.05-.02.07-.01 3.44 1.57 7.15 1.57 10.55 0 .02-.01.05-.01.07.01.11.09.22.17.33.26.04.03.04.09-.01.11-.52.31-1.07.56-1.64.78-.04.01-.05.06-.04.09.32.61.68 1.19 1.07 1.74.03.01.06.02.09.01 1.72-.53 3.45-1.33 5.25-2.65.02-.01.03-.03.03-.05.44-4.53-.73-8.46-3.1-11.95-.01-.01-.02-.02-.04-.02zM8.52 14.91c-.99 0-1.8-.91-1.8-2.02s.79-2.02 1.8-2.02 1.81.9 1.8 2.02c.01 1.11-.79 2.02-1.8 2.02zm6.97 0c-.99 0-1.8-.91-1.8-2.02s.79-2.02 1.8-2.02 1.81.9 1.8 2.02c.01 1.11-.8 2.02-1.8 2.02z"/></svg>
-              <span data-discord-label>Add me on Discord: kangkong</span>
+              <span data-discord-label>Connect Discord</span>
             </a>
             <p class="discord-soon" id="discord-soon" data-discord-soon role="status" hidden><span data-discord-note>Copied!</span></p>
             <button type="button" class="btn btn-ghost btn-install" id="install-app" hidden>
@@ -1927,7 +1933,7 @@
         <div class="stack-actions">
           <a class="btn btn-discord" id="discord-link-connect" data-discord-link role="button" tabindex="0">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.09.09 0 0 0-.07.03c-.18.33-.39.76-.53 1.09a16.1 16.1 0 0 0-4.8 0c-.14-.34-.35-.76-.54-1.09-.01-.02-.04-.03-.07-.03-1.5.26-2.93.71-4.27 1.33-.01 0-.02.01-.03.02-2.72 4.07-3.47 8.03-3.1 11.95 0 .02.01.04.03.05 1.8 1.32 3.53 2.12 5.24 2.65.03.01.06 0 .07-.02.4-.55.76-1.13 1.07-1.74.02-.04 0-.08-.04-.09-.57-.22-1.11-.48-1.64-.78-.04-.02-.04-.08-.01-.11.11-.08.22-.17.33-.25.02-.02.05-.02.07-.01 3.44 1.57 7.15 1.57 10.55 0 .02-.01.05-.01.07.01.11.09.22.17.33.26.04.03.04.09-.01.11-.52.31-1.07.56-1.64.78-.04.01-.05.06-.04.09.32.61.68 1.19 1.07 1.74.03.01.06.02.09.01 1.72-.53 3.45-1.33 5.25-2.65.02-.01.03-.03.03-.05.44-4.53-.73-8.46-3.1-11.95-.01-.01-.02-.02-.04-.02zM8.52 14.91c-.99 0-1.8-.91-1.8-2.02s.79-2.02 1.8-2.02 1.81.9 1.8 2.02c.01 1.11-.79 2.02-1.8 2.02zm6.97 0c-.99 0-1.8-.91-1.8-2.02s.79-2.02 1.8-2.02 1.81.9 1.8 2.02c.01 1.11-.8 2.02-1.8 2.02z"/></svg>
-            <span data-discord-label>Add me on Discord: kangkong</span>
+            <span data-discord-label>Connect Discord</span>
           </a>
           <p class="discord-soon" id="discord-soon-connect" data-discord-soon role="status" hidden><span data-discord-note>Copied!</span></p>
         </div>
@@ -1964,7 +1970,7 @@
   //    Do not add step counts, weights, or other numbers.
   //  WALK_SPOT: a place name, or '' to keep "Coming soon".
   //  DISCORD_USERNAME: the name people add on Discord. The button reads
-  //    "Add me on Discord: <name>" and copies that name. Leave '' only if
+  //    "Connect Discord" and copies that name. Leave '' only if
   //    there is no username yet.
   //  DISCORD_URL: optional http(s) invite or server link. When this is a
   //    real URL, the button opens it in a new tab instead of copying the
@@ -2111,7 +2117,7 @@
     var discordReady = readyDiscordUrl(DISCORD_URL);
     var discordName = discordUsername(DISCORD_USERNAME);
     if (discordReady) {
-      setDiscordLabels('Connect on Discord');
+      setDiscordLabels('Connect Discord');
       for (var d = 0; d < discordLinks.length; d++) {
         discordLinks[d].href = discordReady;
         discordLinks[d].target = '_blank';
@@ -2121,7 +2127,7 @@
       }
       hideDiscordSoon();
     } else if (discordName) {
-      setDiscordLabels('Add me on Discord: ' + discordName);
+      setDiscordLabels('Connect Discord');
       for (var c = 0; c < discordLinks.length; c++) {
         discordLinks[c].removeAttribute('href');
         discordLinks[c].setAttribute('role', 'button');
@@ -2144,7 +2150,7 @@
       }
       bindDiscordDismiss();
     } else {
-      setDiscordLabels('Connect on Discord');
+      setDiscordLabels('Connect Discord');
       for (var s = 0; s < discordLinks.length; s++) {
         discordLinks[s].addEventListener('click', function (e) {
           e.preventDefault();
