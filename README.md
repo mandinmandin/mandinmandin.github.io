@@ -9,9 +9,9 @@ Everything a visitor sees is in `index.html`: one page, with its CSS and JavaScr
 The page includes:
 
 - A sticky header with the name, the free-backtests menu, the light/dark theme toggle (`localStorage` key `km-theme`), and a topic tab bar. The tabs are a row of pills: they scroll sideways on a phone and wrap on a wide screen. They are not a dropdown. One tab panel is visible at a time.
-- A fixed full-page photo of kangkong (water spinach), `kangkong.jpg`, behind every tab. It slowly pans and zooms, and it stays still when the visitor prefers reduced motion. The About hero and the shorter banners on the other tabs keep a dark scrim so the white titles stay readable. Content cards stay opaque over the photo. `ocean.jpg`, `maple-leaf.jpg`, `bananas.jpg`, `skyline.mp4`, and `skyline-poster.jpg` are still in the repo and are not shown.
+- A fixed full-page field of packed bananas, `bananas-field.jpg`, behind every tab. It is built from `bananas.jpg`. It slowly pans and zooms, and it stays still when the visitor prefers reduced motion. The About hero and the shorter banners on the other tabs keep a dark scrim so the white titles stay readable. Content cards stay opaque over the photo. `kangkong.jpg`, `ocean.jpg`, `maple-leaf.jpg`, `skyline.mp4`, and `skyline-poster.jpg` are still in the repo and are not shown.
 - A headshot, `photo.jpg`.
-- Links to [LinkedIn](https://www.linkedin.com/in/kmandin), [Instagram](https://www.instagram.com/k9kvn), [X](https://x.com/kevmandin), and [YouTube](https://www.youtube.com/@BCLife-ky), plus an **Add me on Discord** button. `DISCORD_URL` and `DISCORD_USERNAME` are in the EASY EDITS block at the top of the page script in `index.html`. Leave `DISCORD_URL` empty: the button then shows “Add me on Discord: ” plus `DISCORD_USERNAME` (`kangkong`) and copies that username, with a short “Copied!” confirmation. A real http(s) URL opens in a new tab instead. Discord has no username-only profile URL, so do not invent a discord.com link, invite, or user id. If both values are empty, the button shows “Discord coming soon” and does not navigate. The same button is on the About hero and on the Connect tab.
+- Links to [LinkedIn](https://www.linkedin.com/in/kmandin), [Instagram](https://www.instagram.com/k9kvn), [X](https://x.com/kevmandin), and [YouTube](https://www.youtube.com/@BCLife-ky), plus a **Connect Discord** button. `DISCORD_URL` and `DISCORD_USERNAME` are in the EASY EDITS block at the top of the page script in `index.html`. Leave `DISCORD_URL` empty: the button then shows “Connect Discord” and copies `DISCORD_USERNAME` (`kangkong`), with a short “Copied!” confirmation. A real http(s) URL opens in a new tab instead. Discord has no username-only profile URL, so do not invent a discord.com link, invite, or user id. If both values are empty, the button still shows “Connect Discord”, then “Discord coming soon”, and does not navigate. The same button is on the About hero and on the Connect tab.
 - An **Install app** button, shown when the browser fires the install prompt, and a short iPhone hint that explains Share → Add to Home Screen.
 - A **Connect with me if you like bananas** popup. It asks for a name and email and posts them to FormSubmit. The endpoint is a random FormSubmit alias, so Kevin's email address stays off the page and out of the source. Keep that alias. After a successful submit the popup stays hidden; Skip hides it for 7 days. The Connect tab has a button that opens the same popup.
 
@@ -51,15 +51,15 @@ The site is an installable web app. `index.html` registers `sw.js` on HTTPS and 
 `sw.js` treats requests like this:
 
 - Navigations and HTML are network-first, and fall back to the cached `index.html` when offline.
-- `photo.jpg`, `kangkong.jpg`, and the icons are cache-first. They are precached on install, along with `index.html` and `manifest.webmanifest`.
+- `photo.jpg`, `bananas-field.jpg`, and the icons are cache-first. They are precached on install, along with `index.html` and `manifest.webmanifest`.
 - `skyline.mp4` is never cached. Range requests go straight to the network.
 - Later requests for `manifest.webmanifest`, `sw.js`, and anything else use ordinary browser fetching.
 
-`CACHE_VERSION` at the top of `sw.js` (currently `km-pwa-v13`) is the cache name. **When a cached file changes, bump `CACHE_VERSION`.** The cached files are the `PRECACHE` list: `index.html`, `photo.jpg`, `kangkong.jpg`, the five icon files, and `manifest.webmanifest`. A push that changes one of those files without a new version leaves returning visitors on the old copies. `ocean.jpg`, `maple-leaf.jpg`, `bananas.jpg`, `skyline.mp4`, `skyline-poster.jpg`, this README, and `.cursor/rules/site.mdc` are not in that cache.
+`CACHE_VERSION` at the top of `sw.js` (currently `km-pwa-v14`) is the cache name. **When a cached file changes, bump `CACHE_VERSION`.** The cached files are the `PRECACHE` list: `index.html`, `photo.jpg`, `bananas-field.jpg`, the five icon files, and `manifest.webmanifest`. A push that changes one of those files without a new version leaves returning visitors on the old copies. `bananas.jpg`, `kangkong.jpg`, `ocean.jpg`, `maple-leaf.jpg`, `skyline.mp4`, `skyline-poster.jpg`, this README, and `.cursor/rules/site.mdc` are not in that cache.
 
 ### Other files in the repo
 
-`photo.jpg` is the headshot. `kangkong.jpg` is the full-page background. `ocean.jpg`, `maple-leaf.jpg`, `bananas.jpg`, `skyline.mp4`, and `skyline-poster.jpg` remain from earlier heroes and are not used by the page.
+`photo.jpg` is the headshot. `bananas.jpg` is the packed banana photo, and `bananas-field.jpg` is the tall full-page background made from it. `kangkong.jpg`, `ocean.jpg`, `maple-leaf.jpg`, `skyline.mp4`, and `skyline-poster.jpg` remain from earlier heroes and are not used by the page.
 
 There are no backup copies, draft pages, or preview HTML files in the repository. The git history only contains the live page and its assets.
 
