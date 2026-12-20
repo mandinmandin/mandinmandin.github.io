@@ -3,7 +3,7 @@
    - Icons, photo, banana background: cache-first (from precache).
    - skyline.mp4 (and any range request) is never cached; it always goes to the network.
    Bump CACHE_VERSION whenever cached files change. */
-var CACHE_VERSION = 'km-pwa-v14';
+var CACHE_VERSION = 'km-pwa-v15';
 var CACHE_NAME = 'km-site-' + CACHE_VERSION;
 var OFFLINE_PAGE = '/index.html';
 
