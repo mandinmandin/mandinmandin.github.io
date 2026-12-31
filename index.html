@@ -183,17 +183,6 @@
     letter-spacing: -0.02em;
     padding: 8px 0;
     margin-right: auto;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .logo img {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-    object-fit: cover;
-    flex-shrink: 0;
-    display: block;
   }
   .logo span { color: var(--teal-soft); }
   .nav-end {
@@ -1382,10 +1371,7 @@
 
 <header class="site-header" id="site-header">
   <div class="nav-bar">
-    <a class="logo" href="#about">
-      <img src="icon-192.png" alt="" width="36" height="36">
-      Kevin <span>Mandin</span>
-    </a>
+    <a class="logo" href="#about">Kevin <span>Mandin</span></a>
     <div class="nav-end">
       <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to dark mode">
         <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
