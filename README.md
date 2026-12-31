@@ -8,10 +8,10 @@ Everything a visitor sees is in `index.html`: one page, with its CSS and JavaScr
 
 The page includes:
 
-- A sticky header with the name, the free-backtests menu, the light/dark theme toggle (`localStorage` key `km-theme`), and a topic tab bar. The tabs are a row of pills: they scroll sideways on a phone and wrap on a wide screen. They are not a dropdown. One tab panel is visible at a time.
-- A fixed full-page field of packed bananas, `bananas-field.jpg`, behind every tab. It is built from `bananas.jpg`. It slowly pans and zooms, and it stays still when the visitor prefers reduced motion. The About hero and the shorter banners on the other tabs keep a dark scrim so the white titles stay readable. Content cards stay opaque over the photo. `kangkong.jpg`, `ocean.jpg`, `maple-leaf.jpg`, `skyline.mp4`, and `skyline-poster.jpg` are still in the repo and are not shown.
+- A sticky header with the name, the light/dark theme toggle (`localStorage` key `km-theme`), and a topic tab bar. The tabs are a row of pills: they scroll sideways on a phone and wrap on a wide screen. They are not a dropdown. One tab panel is visible at a time.
+- A fixed full-page field of packed bananas, `bananas-field.jpg`, behind every tab. It is built from `bananas.jpg`. It slowly pans and zooms, and it stays still when the visitor prefers reduced motion. A navy wash sits over the field, and the About hero plus the shorter banners on the other tabs keep a darker scrim so the white titles stay readable. Content cards stay opaque over the photo. `kangkong.jpg`, `ocean.jpg`, `maple-leaf.jpg`, `skyline.mp4`, and `skyline-poster.jpg` are still in the repo and are not shown.
 - A headshot, `photo.jpg`.
-- Links to [LinkedIn](https://www.linkedin.com/in/kmandin), [Instagram](https://www.instagram.com/k9kvn), [X](https://x.com/kevmandin), and [YouTube](https://www.youtube.com/@BCLife-ky), plus a **Connect Discord** button. `DISCORD_URL` and `DISCORD_USERNAME` are in the EASY EDITS block at the top of the page script in `index.html`. Leave `DISCORD_URL` empty: the button then shows “Connect Discord” and copies `DISCORD_USERNAME` (`kangkong`), with a short “Copied!” confirmation. A real http(s) URL opens in a new tab instead. Discord has no username-only profile URL, so do not invent a discord.com link, invite, or user id. If both values are empty, the button still shows “Connect Discord”, then “Discord coming soon”, and does not navigate. The same button is on the About hero and on the Connect tab.
+- Links to [LinkedIn](https://www.linkedin.com/in/kmandin), [Instagram](https://www.instagram.com/k9kvn), [X](https://x.com/kevmandin), and [YouTube](https://www.youtube.com/@BCLife-ky), plus a **Connect Discord** control. `DISCORD_URL` and `DISCORD_USERNAME` are in the EASY EDITS block at the top of the page script in `index.html`. Leave `DISCORD_URL` empty: the control then copies `DISCORD_USERNAME` (`kangkong`), with a short “Copied!” confirmation. On the About hero it is a small Discord icon labelled “Connect Discord”. On the Connect tab it is a full **Connect Discord** button. A real http(s) URL opens in a new tab instead. Discord has no username-only profile URL, so do not invent a discord.com link, invite, or user id. If both values are empty, the control still shows “Connect Discord”, then “Discord coming soon”, and does not navigate.
 - An **Install app** button, shown when the browser fires the install prompt, and a short iPhone hint that explains Share → Add to Home Screen.
 - A **Connect with me if you like bananas** popup. It asks for a name and email and posts them to FormSubmit. The endpoint is a random FormSubmit alias, so Kevin's email address stays off the page and out of the source. Keep that alias. After a successful submit the popup stays hidden; Skip hides it for 7 days. The Connect tab has a button that opens the same popup.
 
@@ -21,17 +21,15 @@ The page includes:
 | --- | --- | --- |
 | About | `#about` | Hero, quick facts, a short intro, quote of the day |
 | Work | `#work` | Where he's headed, the day-to-day work, tools, experience, skills, education, CPA tracker |
-| Learning | `#learning` | What he's learning, and a lab that says projects are coming soon |
-| Markets | `#markets` | Trending Stocks on X, the markets he follows, a not-financial-advice note |
+| Learning | `#learning` | What he's learning |
+| Markets | `#markets` | Trending Stocks on X, the markets he follows, a not-financial-advice note, and the free backtest downloads |
 | Videos | `#videos` | B.C. Life and Gambit Kingx |
-| Sports & Games | `#sports` | Leagues, CS2, tennis, now playing / now watching |
-| Fitness | `#fitness` | The end-of-2026 health reset, goals, favourite walk spot |
-| Kitchen | `#kitchen` | Home cooking, with placeholder art to swap for his own photos |
+| Lifestyle | `#lifestyle` | Sports and games, staying active, and cooking at home |
 | Connect | `#connect` | Socials, Discord, ask-me list, the connect popup |
 
-Older hashes still open the right tab: `#experience`, `#skills`, and `#education` open Work and move to that block. `#top` opens About. `#lab` opens Learning at the lab card. Arrow keys move between tabs once focus is on the tab bar.
+Older hashes still open the right tab: `#experience`, `#skills`, and `#education` open Work and move to that block. `#top` opens About. `#lab` opens Learning. `#sports`, `#games`, `#fitness`, and `#kitchen` open Lifestyle and move to that block. Arrow keys move between tabs once focus is on the tab bar.
 
-A few lines are meant to be edited in the `EASY EDITS` block at the top of the page script: now playing, now watching, fitness goals, the walk spot, and `DISCORD_USERNAME`. Leave `DISCORD_URL` empty unless there is a real http(s) invite. Leave the other lines blank to keep the placeholders. Kitchen photos are swapped by replacing the placeholder block in each card with `<img class="plate-photo" ...>`.
+A few lines are meant to be edited in the `EASY EDITS` block at the top of the page script: now playing, now watching, fitness goals, the walk spot, and `DISCORD_USERNAME`. Leave `DISCORD_URL` empty unless there is a real http(s) invite. Leave the other lines blank to keep those empty boxes hidden.
 
 `index.html` also understands two query parameters used for demos: `?demo=preview` (light theme, motion settled) and `?demo=open` (same, Work tab open, scrolled to Experience). Those are flags on the live page, not separate files.
 
@@ -55,7 +53,7 @@ The site is an installable web app. `index.html` registers `sw.js` on HTTPS and 
 - `skyline.mp4` is never cached. Range requests go straight to the network.
 - Later requests for `manifest.webmanifest`, `sw.js`, and anything else use ordinary browser fetching.
 
-`CACHE_VERSION` at the top of `sw.js` (currently `km-pwa-v14`) is the cache name. **When a cached file changes, bump `CACHE_VERSION`.** The cached files are the `PRECACHE` list: `index.html`, `photo.jpg`, `bananas-field.jpg`, the five icon files, and `manifest.webmanifest`. A push that changes one of those files without a new version leaves returning visitors on the old copies. `bananas.jpg`, `kangkong.jpg`, `ocean.jpg`, `maple-leaf.jpg`, `skyline.mp4`, `skyline-poster.jpg`, this README, and `.cursor/rules/site.mdc` are not in that cache.
+`CACHE_VERSION` at the top of `sw.js` (currently `km-pwa-v17`) is the cache name. **When a cached file changes, bump `CACHE_VERSION`.** The cached files are the `PRECACHE` list: `index.html`, `photo.jpg`, `bananas-field.jpg`, the five icon files, and `manifest.webmanifest`. A push that changes one of those files without a new version leaves returning visitors on the old copies. `bananas.jpg`, `kangkong.jpg`, `ocean.jpg`, `maple-leaf.jpg`, `skyline.mp4`, `skyline-poster.jpg`, this README, and `.cursor/rules/site.mdc` are not in that cache.
 
 ### Other files in the repo
 
