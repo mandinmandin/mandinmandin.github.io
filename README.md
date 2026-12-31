@@ -8,7 +8,7 @@ Everything a visitor sees is in `index.html`: one page, with its CSS and JavaScr
 
 The page includes:
 
-- A sticky header with the name, the light/dark theme toggle (`localStorage` key `km-theme`), and a topic tab bar. The tabs are a row of pills: they scroll sideways on a phone and wrap on a wide screen. They are not a dropdown. One tab panel is visible at a time.
+- A sticky header with the monkey brand icon, the name, the light/dark theme toggle (`localStorage` key `km-theme`), and a topic tab bar. The header icon uses `icon-192.png`, the same artwork as the favicon and app icons. The tabs are a row of pills: they scroll sideways on a phone and wrap on a wide screen. They are not a dropdown. One tab panel is visible at a time.
 - A fixed full-page field of packed bananas, `bananas-field.jpg`, behind every tab. It is built from `bananas.jpg`. It slowly pans and zooms, and it stays still when the visitor prefers reduced motion. A navy wash sits over the field, and the About hero plus the shorter banners on the other tabs keep a darker scrim so the white titles stay readable. Content cards stay opaque over the photo. `kangkong.jpg`, `ocean.jpg`, `maple-leaf.jpg`, `skyline.mp4`, and `skyline-poster.jpg` are still in the repo and are not shown.
 - A headshot, `photo.jpg`.
 - Links to [LinkedIn](https://www.linkedin.com/in/kmandin), [Instagram](https://www.instagram.com/k9kvn), [X](https://x.com/kevmandin), and [YouTube](https://www.youtube.com/@BCLife-ky), plus a **Connect Discord** control. `DISCORD_URL` and `DISCORD_USERNAME` are in the EASY EDITS block at the top of the page script in `index.html`. Leave `DISCORD_URL` empty: the control then copies `DISCORD_USERNAME` (`kangkong`), with a short “Copied!” confirmation. On the About hero it is a small Discord icon labelled “Connect Discord”. On the Connect tab it is a full **Connect Discord** button. A real http(s) URL opens in a new tab instead. Discord has no username-only profile URL, so do not invent a discord.com link, invite, or user id. If both values are empty, the control still shows “Connect Discord”, then “Discord coming soon”, and does not navigate.
@@ -41,8 +41,8 @@ The site is an installable web app. `index.html` registers `sw.js` on HTTPS and 
 | --- | --- |
 | `manifest.webmanifest` | App name, theme color, start URL (`/`), and icons. |
 | `sw.js` | Service worker. |
-| `icon-192.png`, `icon-512.png` | Icons with purpose `any`. |
-| `icon-maskable-512.png` | Maskable icon. |
+| `icon-192.png`, `icon-512.png` | Monkey brand icons with purpose `any`. The header also uses `icon-192.png`. |
+| `icon-maskable-512.png` | Maskable monkey icon, with the artwork inset on a navy background so it stays inside the safe zone. |
 | `apple-touch-icon.png` | Apple touch icon. |
 | `favicon-32.png` | Browser favicon. |
 
@@ -53,7 +53,7 @@ The site is an installable web app. `index.html` registers `sw.js` on HTTPS and 
 - `skyline.mp4` is never cached. Range requests go straight to the network.
 - Later requests for `manifest.webmanifest`, `sw.js`, and anything else use ordinary browser fetching.
 
-`CACHE_VERSION` at the top of `sw.js` (currently `km-pwa-v17`) is the cache name. **When a cached file changes, bump `CACHE_VERSION`.** The cached files are the `PRECACHE` list: `index.html`, `photo.jpg`, `bananas-field.jpg`, the five icon files, and `manifest.webmanifest`. A push that changes one of those files without a new version leaves returning visitors on the old copies. `bananas.jpg`, `kangkong.jpg`, `ocean.jpg`, `maple-leaf.jpg`, `skyline.mp4`, `skyline-poster.jpg`, this README, and `.cursor/rules/site.mdc` are not in that cache.
+`CACHE_VERSION` at the top of `sw.js` (currently `km-pwa-v18`) is the cache name. **When a cached file changes, bump `CACHE_VERSION`.** The cached files are the `PRECACHE` list: `index.html`, `photo.jpg`, `bananas-field.jpg`, the five icon files, and `manifest.webmanifest`. A push that changes one of those files without a new version leaves returning visitors on the old copies. `bananas.jpg`, `kangkong.jpg`, `ocean.jpg`, `maple-leaf.jpg`, `skyline.mp4`, `skyline-poster.jpg`, this README, and `.cursor/rules/site.mdc` are not in that cache.
 
 ### Other files in the repo
 
