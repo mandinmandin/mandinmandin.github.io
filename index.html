@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kevin Mandin | Property Accountant</title>
-<meta name="description" content="Kevin Mandin, a Filipino-Canadian property accountant in Richmond, BC. Work, learning, markets, videos, sports, and life.">
+<title>Kevin Mandin | Residential Property Accountant</title>
+<meta name="description" content="Kevin Mandin, a residential property accountant in Richmond, BC. Financial reporting, forecasting, work, learning, markets, videos, and life.">
 <meta name="theme-color" content="#0f2a44">
 <!-- Installable web app (PWA) -->
 <link rel="manifest" href="/manifest.webmanifest">
@@ -39,8 +39,8 @@
   document.documentElement.classList.remove('no-js-theme');
 
   /* Keep this tab map in sync with the page script. */
-  var tabIds = { about: 1, work: 1, learning: 1, markets: 1, videos: 1, sports: 1, fitness: 1, kitchen: 1, connect: 1 };
-  var tabAlias = { top: 'about', experience: 'work', skills: 'work', education: 'work', lab: 'learning', games: 'sports' };
+  var tabIds = { about: 1, work: 1, learning: 1, markets: 1, videos: 1, lifestyle: 1, connect: 1 };
+  var tabAlias = { top: 'about', experience: 'work', skills: 'work', education: 'work', lab: 'learning', games: 'lifestyle', sports: 'lifestyle', fitness: 'lifestyle', kitchen: 'lifestyle' };
   var raw = '';
   try { raw = (location.hash || '').replace(/^#/, '').toLowerCase(); } catch (e2) {}
   var tab = tabAlias[raw] || raw || 'about';
@@ -209,94 +209,29 @@
   [data-theme="light"] .icon-sun { display: none; }
   [data-theme="dark"] .icon-moon { display: none; }
 
-  /* Free backtest downloads. Lives in the header, beside the theme switch. */
-  .downloads {
-    position: relative;
-    flex: 1 0 100%;
-    order: 4;
-    padding: 0 0 10px;
-  }
-  .downloads-toggle {
-    appearance: none;
-    width: 100%;
-    min-height: 44px;
-    padding: 0 14px;
-    border: 0;
-    border-radius: 10px;
-    background: var(--bg-accent);
-    color: var(--navy);
-    font: inherit;
-    font-weight: 600;
-    font-size: 0.95rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: space-between;
+  /* Free backtest downloads live on the Markets tab. */
+  .download-list {
+    list-style: none;
+    margin: 14px 0 0;
+    padding: 0;
+    display: grid;
     gap: 8px;
-    cursor: pointer;
   }
-  .downloads-toggle:hover { color: var(--teal-soft); }
-  .downloads-chevron {
-    width: 8px;
-    height: 8px;
-    border-right: 2px solid currentColor;
-    border-bottom: 2px solid currentColor;
-    transform: rotate(45deg) translate(-1px, -1px);
-    flex: 0 0 auto;
-  }
-  .downloads-toggle[aria-expanded="true"] .downloads-chevron {
-    transform: rotate(225deg) translate(-1px, -1px);
-  }
-  .downloads-menu {
-    margin-top: 6px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    box-shadow: var(--shadow);
-    padding: 8px;
+  .download-list a {
     display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .downloads-menu[hidden] { display: none; }
-  .downloads-note {
-    margin: 0;
-    padding: 6px 12px 8px;
-    font-size: 0.82rem;
-    line-height: 1.4;
-    color: var(--muted);
-  }
-  .downloads-menu a {
+    align-items: center;
+    min-height: 48px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
     color: var(--text);
     text-decoration: none;
-    font-weight: 500;
-    font-size: 0.95rem;
-    min-height: 44px;
-    display: flex;
-    align-items: center;
-    padding: 0 12px;
-    border-radius: 10px;
+    font-weight: 600;
   }
-  .downloads-menu a:hover { background: var(--bg-accent); color: var(--teal-soft); }
-
-  @media (min-width: 800px) {
-    .downloads {
-      flex: 0 0 auto;
-      order: 3;
-      padding: 0;
-    }
-    .nav-end { order: 4; }
-    .downloads-toggle {
-      width: auto;
-      min-height: 40px;
-    }
-    .downloads-menu {
-      position: absolute;
-      top: calc(100% + 8px);
-      right: 0;
-      width: 320px;
-      z-index: 2;
-      margin-top: 0;
-    }
+  .download-list a:hover { border-color: var(--teal-soft); color: var(--teal-soft); }
+  @media (min-width: 640px) {
+    .download-list { grid-template-columns: 1fr 1fr; }
   }
 
   /* ——— Hero ——— */
@@ -340,7 +275,7 @@
     content: "";
     position: fixed;
     inset: -18%;
-    z-index: -1;
+    z-index: -2;
     pointer-events: none;
     background-color: #d4b02a;
     background-image: url("bananas-field.jpg");
@@ -363,7 +298,7 @@
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 22px;
+    gap: 20px;
   }
   .avatar-wrap {
     position: relative;
@@ -405,10 +340,18 @@
     letter-spacing: -0.03em;
   }
   .role {
-    margin: 10px 0 0;
-    font-size: 1.15rem;
-    font-weight: 500;
+    margin: 12px 0 0;
+    font-size: clamp(1.02rem, 2.4vw, 1.22rem);
+    font-weight: 600;
+    letter-spacing: 0.01em;
     color: #fff;
+  }
+  .hero-intro {
+    margin: 14px 0 0;
+    max-width: 38rem;
+    font-size: 1.02rem;
+    line-height: 1.55;
+    color: var(--hero-muted);
   }
   .loc {
     margin: 6px 0 0;
@@ -424,7 +367,57 @@
     flex-wrap: wrap;
     gap: 12px;
     justify-content: center;
-    margin-top: 8px;
+    margin-top: 16px;
+  }
+  .hero-socials {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .icon-link {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .icon-link:hover { background: rgba(255, 255, 255, 0.22); }
+  .icon-link svg { width: 18px; height: 18px; }
+  .icon-link.btn-discord,
+  .icon-link.btn-discord:visited {
+    background: #5865F2;
+    border-color: #5865F2;
+    color: #fff;
+    box-shadow: none;
+    min-width: 44px;
+    max-width: 44px;
+    padding: 0;
+    white-space: nowrap;
+  }
+  .icon-link.btn-discord:hover {
+    background: #4752C4;
+    border-color: #4752C4;
+    color: #fff;
+  }
+  .visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
   }
   .btn {
     display: inline-flex;
@@ -481,6 +474,7 @@
     padding: 0;
     scroll-margin-bottom: 16px;
   }
+  .hero-socials .discord-soon { flex-basis: 100%; }
   .discord-soon span {
     padding: 6px 14px;
     border-radius: 999px;
@@ -498,11 +492,13 @@
     .hero-inner {
       flex-direction: row;
       text-align: left;
-      padding: 64px 28px 80px;
-      gap: 48px;
+      padding: 80px 28px 96px;
+      gap: 52px;
     }
-    .avatar-wrap, .avatar { width: 176px; height: 176px; }
+    .avatar-wrap, .avatar { width: 188px; height: 188px; }
     .hero-actions { justify-content: flex-start; }
+    .hero-socials { justify-content: flex-start; }
+    .hero-socials .discord-soon { justify-content: flex-start; }
   }
 
   /* ——— Main ——— */
@@ -510,8 +506,8 @@
   .facts {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 12px;
-    margin: -28px 0 22px;
+    gap: 14px;
+    margin: -36px 0 28px;
     position: relative;
     z-index: 1;
   }
@@ -519,10 +515,10 @@
     background: var(--surface);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
-    padding: 18px 18px 16px;
+    padding: 20px 20px 18px;
     display: flex;
-    align-items: flex-start;
-    gap: 14px;
+    align-items: center;
+    gap: 16px;
     border: 1px solid var(--line);
   }
   .fact-icon {
@@ -539,12 +535,12 @@
   .fact-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .fact strong {
     display: block;
-    font-size: 1.15rem;
+    font-size: 1.12rem;
     font-weight: 700;
     color: var(--navy);
     letter-spacing: -0.02em;
   }
-  .fact span { color: var(--muted); font-size: 0.92rem; }
+  .fact span { display: block; margin-top: 2px; color: var(--muted); font-size: 0.92rem; }
 
   @media (min-width: 640px) {
     .facts { grid-template-columns: repeat(3, 1fr); }
@@ -804,18 +800,29 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .reveal { opacity: 1; transform: none; transition: none; }
-    .btn, .chevron, .downloads-chevron, .tab { transition: none; }
+    .btn, .chevron, .tab { transition: none; }
     body::before { animation: none; transform: none; inset: 0; }
   }
-  /* The hero scrim sits on the same fixed banana layer as the rest of the page. */
+  /* Dark navy scrim over the banana field so the hero reads cleanly. */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(8, 22, 40, 0.42) 0%, rgba(8, 22, 40, 0.28) 38%, rgba(8, 22, 40, 0.36) 100%);
+  }
   .hero { background: transparent; animation: none; }
   .hero-shade {
     position: absolute; inset: 0; z-index: 1; pointer-events: none;
-    background: linear-gradient(180deg, rgba(4, 22, 40, 0.58) 0%, rgba(6, 28, 48, 0.42) 46%, rgba(3, 16, 32, 0.46) 74%, rgba(3, 16, 32, 0) 100%);
+    background:
+      linear-gradient(180deg, rgba(7, 20, 38, 0.88) 0%, rgba(8, 24, 44, 0.82) 48%, rgba(7, 20, 38, 0.78) 78%, rgba(7, 20, 38, 0.42) 100%);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
   }
   .hero::before, .hero::after { display: none; }
   .hero .hero-inner { position: relative; z-index: 2; }
-  .hero h1, .hero .hello, .hero .role, .hero .loc { text-shadow: 0 2px 12px rgba(0,0,0,.45); }
+  .hero h1, .hero .hello, .hero .role, .hero .loc, .hero .hero-intro { text-shadow: 0 2px 14px rgba(0,0,0,.5); }
 
   /* ——— Install app (PWA) ——— */
   .btn-install[hidden], .ios-install-hint[hidden] { display: none !important; }
@@ -1006,25 +1013,15 @@
   }
 
   /* ——— Topic tabs ——— */
-  html { scroll-padding-top: var(--header-h, 168px); }
+  html { scroll-padding-top: var(--header-h, 128px); }
   main { max-width: none; margin: 0; padding: 0 0 12px; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px 8px; }
   .nav-bar > .logo { margin-right: auto; order: 0; }
   .nav-bar > .nav-end { margin-left: auto; order: 0; position: relative; z-index: 3; }
   .card h3 { margin: 18px 0 6px; font-size: 1.12rem; }
   .quote-card .btn, #open-connect { margin-top: 14px; }
-  .nav-end .downloads { flex: 0 0 auto; order: 0; padding: 0; position: static; }
-  .nav-end .downloads-toggle { width: auto; min-height: 40px; padding: 0 12px; }
-  .nav-end .downloads-menu {
-    position: absolute;
-    top: calc(100% + 8px);
-    right: 0;
-    width: min(320px, calc(100vw - 24px));
-    margin-top: 0;
-    z-index: 5;
-  }
-  #experience, #skills, #education, #lab, #fitness-goals, #walk-spot {
-    scroll-margin-top: calc(var(--header-h, 168px) + 12px);
+  #experience, #skills, #education, #lab, #sports, #fitness, #kitchen, #fitness-goals, #walk-spot {
+    scroll-margin-top: calc(var(--header-h, 128px) + 12px);
   }
 
   .tabbar-wrap {
@@ -1085,9 +1082,7 @@
   html[data-tab="learning"] #learning,
   html[data-tab="markets"] #markets,
   html[data-tab="videos"] #videos,
-  html[data-tab="sports"] #sports,
-  html[data-tab="fitness"] #fitness,
-  html[data-tab="kitchen"] #kitchen,
+  html[data-tab="lifestyle"] #lifestyle,
   html[data-tab="connect"] #connect,
   html:not([data-tab]) #about { display: block !important; }
   .panel[hidden] { display: none !important; }
@@ -1095,17 +1090,13 @@
   html:not([data-tab]):has(#learning:target) #about,
   html:not([data-tab]):has(#markets:target) #about,
   html:not([data-tab]):has(#videos:target) #about,
-  html:not([data-tab]):has(#sports:target) #about,
-  html:not([data-tab]):has(#fitness:target) #about,
-  html:not([data-tab]):has(#kitchen:target) #about,
+  html:not([data-tab]):has(#lifestyle:target) #about,
   html:not([data-tab]):has(#connect:target) #about { display: none !important; }
   html:not([data-tab]) #work:target,
   html:not([data-tab]) #learning:target,
   html:not([data-tab]) #markets:target,
   html:not([data-tab]) #videos:target,
-  html:not([data-tab]) #sports:target,
-  html:not([data-tab]) #fitness:target,
-  html:not([data-tab]) #kitchen:target,
+  html:not([data-tab]) #lifestyle:target,
   html:not([data-tab]) #connect:target { display: block !important; }
 
   .panel-banner {
@@ -1121,7 +1112,9 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(4, 22, 40, 0.28) 0%, rgba(3, 16, 32, 0.72) 68%, rgba(3, 16, 32, 0.40) 86%, rgba(3, 16, 32, 0) 100%);
+    background: linear-gradient(180deg, rgba(7, 20, 38, 0.72) 0%, rgba(7, 20, 38, 0.86) 68%, rgba(7, 20, 38, 0.52) 86%, rgba(7, 20, 38, 0) 100%);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
   }
   .panel-banner-inner {
     position: relative;
@@ -1179,6 +1172,18 @@
   }
   .soon-card { border-style: dashed; }
   .placeholder-line { color: var(--muted); }
+  .life-block { margin-bottom: 8px; }
+  .life-kicker {
+    margin: 22px 0 10px;
+    font-family: var(--font);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+  }
+  .life-block:first-of-type .life-kicker { margin-top: 8px; }
   .chip-note {
     display: inline-block;
     margin-left: 6px;
@@ -1368,21 +1373,6 @@
   <div class="nav-bar">
     <a class="logo" href="#about">Kevin <span>Mandin</span></a>
     <div class="nav-end">
-      <nav class="downloads" id="downloads" aria-label="Free backtests">
-        <button type="button" class="downloads-toggle" id="downloads-toggle" aria-expanded="false" aria-controls="downloads-menu">
-          Free backtests
-          <span class="downloads-chevron" aria-hidden="true"></span>
-        </button>
-        <div id="downloads-menu" class="downloads-menu" hidden>
-          <p class="downloads-note">Free Excel files of backtested profitable trades. No account.</p>
-          <a href="/downloads/oanda-gold-trades.xlsx" download="oanda-gold-trades.xlsx">Oanda gold trades</a>
-          <a href="/downloads/gold-trend-pullback.xlsx" download="gold-trend-pullback.xlsx">Gold trend pullback</a>
-          <a href="/downloads/gold-backtest-round-2.xlsx" download="gold-backtest-round-2.xlsx">Gold backtest round 2</a>
-          <a href="/downloads/gold-backtest-round-2-1.xlsx" download="gold-backtest-round-2-1.xlsx">Gold backtest round 2 (1)</a>
-          <a href="/downloads/gold-backtest-round-2-2.xlsx" download="gold-backtest-round-2-2.xlsx">Gold backtest round 2 (2)</a>
-          <a href="/downloads/eurusd-london-breakout.xlsx" download="eurusd-london-breakout.xlsx">EURUSD London breakout</a>
-        </div>
-      </nav>
       <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to dark mode">
         <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M21 14.3A8.5 8.5 0 1 1 9.7 3 7 7 0 0 0 21 14.3z"/>
@@ -1401,9 +1391,7 @@
       <a class="tab" role="tab" id="tab-learning" href="#learning" data-tab="learning" aria-controls="learning" aria-selected="false" tabindex="-1">Learning</a>
       <a class="tab" role="tab" id="tab-markets" href="#markets" data-tab="markets" aria-controls="markets" aria-selected="false" tabindex="-1">Markets</a>
       <a class="tab" role="tab" id="tab-videos" href="#videos" data-tab="videos" aria-controls="videos" aria-selected="false" tabindex="-1">Videos</a>
-      <a class="tab" role="tab" id="tab-sports" href="#sports" data-tab="sports" aria-controls="sports" aria-selected="false" tabindex="-1">Sports &amp; Games</a>
-      <a class="tab" role="tab" id="tab-fitness" href="#fitness" data-tab="fitness" aria-controls="fitness" aria-selected="false" tabindex="-1">Fitness</a>
-      <a class="tab" role="tab" id="tab-kitchen" href="#kitchen" data-tab="kitchen" aria-controls="kitchen" aria-selected="false" tabindex="-1">Kitchen</a>
+      <a class="tab" role="tab" id="tab-lifestyle" href="#lifestyle" data-tab="lifestyle" aria-controls="lifestyle" aria-selected="false" tabindex="-1">Lifestyle</a>
       <a class="tab" role="tab" id="tab-connect" href="#connect" data-tab="connect" aria-controls="connect" aria-selected="false" tabindex="-1">Connect</a>
     </div>
   </div>
@@ -1420,7 +1408,8 @@
         <div>
           <p class="hello">Hi, I’m</p>
           <h1>Kevin Mandin</h1>
-          <p class="role">Accountant, Residential Property</p>
+          <p class="role">Residential Property Accountant | Financial Reporting &amp; Forecasting</p>
+          <p class="hero-intro">I prepare month-end financial reporting and support budgeting and forecasting in Yardi. I also work in Excel, including VBA automation, and I build automations with AI.</p>
           <p class="loc">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
             Richmond, BC, Canada
@@ -1431,25 +1420,25 @@
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0z"/></svg>
               Connect on LinkedIn
             </a>
-            <a class="btn btn-ghost" href="https://www.instagram.com/k9kvn" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-              Instagram
-            </a>
-            <a class="btn btn-ghost" href="https://x.com/kevmandin" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-              X
-            </a>
-            <!-- Discord: DISCORD_USERNAME and DISCORD_URL in the EASY EDITS block. An empty URL copies the username. A real http(s) URL opens that link instead. -->
-            <a class="btn btn-discord" id="discord-link" data-discord-link role="button" tabindex="0">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.09.09 0 0 0-.07.03c-.18.33-.39.76-.53 1.09a16.1 16.1 0 0 0-4.8 0c-.14-.34-.35-.76-.54-1.09-.01-.02-.04-.03-.07-.03-1.5.26-2.93.71-4.27 1.33-.01 0-.02.01-.03.02-2.72 4.07-3.47 8.03-3.1 11.95 0 .02.01.04.03.05 1.8 1.32 3.53 2.12 5.24 2.65.03.01.06 0 .07-.02.4-.55.76-1.13 1.07-1.74.02-.04 0-.08-.04-.09-.57-.22-1.11-.48-1.64-.78-.04-.02-.04-.08-.01-.11.11-.08.22-.17.33-.25.02-.02.05-.02.07-.01 3.44 1.57 7.15 1.57 10.55 0 .02-.01.05-.01.07.01.11.09.22.17.33.26.04.03.04.09-.01.11-.52.31-1.07.56-1.64.78-.04.01-.05.06-.04.09.32.61.68 1.19 1.07 1.74.03.01.06.02.09.01 1.72-.53 3.45-1.33 5.25-2.65.02-.01.03-.03.03-.05.44-4.53-.73-8.46-3.1-11.95-.01-.01-.02-.02-.04-.02zM8.52 14.91c-.99 0-1.8-.91-1.8-2.02s.79-2.02 1.8-2.02 1.81.9 1.8 2.02c.01 1.11-.79 2.02-1.8 2.02zm6.97 0c-.99 0-1.8-.91-1.8-2.02s.79-2.02 1.8-2.02 1.81.9 1.8 2.02c.01 1.11-.8 2.02-1.8 2.02z"/></svg>
-              <span data-discord-label>Connect Discord</span>
-            </a>
-            <p class="discord-soon" id="discord-soon" data-discord-soon role="status" hidden><span data-discord-note>Copied!</span></p>
             <button type="button" class="btn btn-ghost btn-install" id="install-app" hidden>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
               Install app
             </button>
             <p class="ios-install-hint" id="ios-install-hint" hidden>On iPhone: tap Share <svg class="ios-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m8 7 4-4 4 4"/><path d="M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2"/></svg> → Add to Home Screen</p>
+          </div>
+          <div class="hero-socials">
+            <a class="icon-link" href="https://www.instagram.com/k9kvn" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a class="icon-link" href="https://x.com/kevmandin" target="_blank" rel="noopener" aria-label="X">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <!-- Discord: DISCORD_USERNAME and DISCORD_URL in the EASY EDITS block. An empty URL copies the username. A real http(s) URL opens that link instead. -->
+            <a class="icon-link btn-discord" id="discord-link" data-discord-link role="button" tabindex="0" aria-label="Connect Discord">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.09.09 0 0 0-.07.03c-.18.33-.39.76-.53 1.09a16.1 16.1 0 0 0-4.8 0c-.14-.34-.35-.76-.54-1.09-.01-.02-.04-.03-.07-.03-1.5.26-2.93.71-4.27 1.33-.01 0-.02.01-.03.02-2.72 4.07-3.47 8.03-3.1 11.95 0 .02.01.04.03.05 1.8 1.32 3.53 2.12 5.24 2.65.03.01.06 0 .07-.02.4-.55.76-1.13 1.07-1.74.02-.04 0-.08-.04-.09-.57-.22-1.11-.48-1.64-.78-.04-.02-.04-.08-.01-.11.11-.08.22-.17.33-.25.02-.02.05-.02.07-.01 3.44 1.57 7.15 1.57 10.55 0 .02-.01.05-.01.07.01.11.09.22.17.33.26.04.03.04.09-.01.11-.52.31-1.07.56-1.64.78-.04.01-.05.06-.04.09.32.61.68 1.19 1.07 1.74.03.01.06.02.09.01 1.72-.53 3.45-1.33 5.25-2.65.02-.01.03-.03.03-.05.44-4.53-.73-8.46-3.1-11.95-.01-.01-.02-.02-.04-.02zM8.52 14.91c-.99 0-1.8-.91-1.8-2.02s.79-2.02 1.8-2.02 1.81.9 1.8 2.02c.01 1.11-.79 2.02-1.8 2.02zm6.97 0c-.99 0-1.8-.91-1.8-2.02s.79-2.02 1.8-2.02 1.81.9 1.8 2.02c.01 1.11-.8 2.02-1.8 2.02z"/></svg>
+              <span class="visually-hidden" data-discord-label>Connect Discord</span>
+            </a>
+            <p class="discord-soon" id="discord-soon" data-discord-soon role="status" hidden><span data-discord-note>Copied!</span></p>
           </div>
         </div>
       </div>
@@ -1463,7 +1452,7 @@
           </div>
           <div>
             <strong>10+ years</strong>
-            <span>in accounting</span>
+            <span>Accounting experience</span>
           </div>
         </div>
         <div class="fact">
@@ -1472,7 +1461,7 @@
           </div>
           <div>
             <strong>Since 2021</strong>
-            <span>working in Canada</span>
+            <span>Working in Canada</span>
           </div>
         </div>
         <div class="fact">
@@ -1480,8 +1469,8 @@
             <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
           </div>
           <div>
-            <strong>Canada &amp; the Philippines</strong>
-            <span>countries worked</span>
+            <strong>2 countries</strong>
+            <span>Canada and the Philippines</span>
           </div>
         </div>
       </section>
@@ -1490,7 +1479,7 @@
         <h2>About</h2>
         <p class="lede">I'm Filipino-Canadian, and I live in Richmond, in Metro Vancouver. I speak Filipino and English.</p>
         <p>I'm a proud dad and a proud husband.</p>
-        <p>I'm an accountant who loves the markets, sports, making videos, and building things with AI. Each tab is one of those pieces.</p>
+        <p>I'm a residential property accountant who loves the markets, sports, making videos, and building things with AI. Each tab is one of those pieces.</p>
       </section>
 
       <section class="card reveal quote-card" aria-labelledby="quote-heading">
@@ -1516,7 +1505,7 @@
     <div class="wrap">
       <section class="card reveal">
         <h2>Where I'm headed</h2>
-        <p class="lede">I'm a property accountant moving toward finance and financial analyst roles. I like the seat where a month of numbers helps someone decide what to do next.</p>
+        <p class="lede">I'm a residential property accountant moving toward finance and financial analyst roles. I like the seat where a month of numbers helps someone decide what to do next.</p>
       </section>
 
       <section class="card reveal">
@@ -1546,7 +1535,7 @@
         <div class="timeline">
           <article class="job">
             <button type="button" class="job-toggle" id="job-btn-1" aria-expanded="true" aria-controls="job-1">
-              <span class="job-role">Residential Junior Property Accountant</span>
+              <span class="job-role">Residential Property Accountant</span>
               <span class="job-company">Warrington PCI Management <span class="badge">Present</span></span>
               <span class="job-meta">Vancouver, BC · Sep 2024 to present</span>
               <span class="chevron" aria-hidden="true"></span>
@@ -1624,8 +1613,8 @@
         <h2>Education</h2>
         <ul class="edu-list">
           <li>
-            <strong>Master in Public Administration</strong>
-            <span>Holy Name University</span>
+            <strong>Master in Public Administration coursework</strong>
+            <span>Holy Name University · 2014–2015</span>
           </li>
           <li>
             <strong>BS in Management Accounting</strong>
@@ -1677,11 +1666,7 @@
         <p class="pull">I'm an accountant who builds with AI.</p>
         <p class="lede">Since December 2026 I've been building Claude Skills. Alongside that I'm learning Excel's advanced formulas, and VBA automation is the step after that.</p>
       </section>
-      <section class="card soon-card reveal" id="lab">
-        <h2>Lab</h2>
-        <p class="soon-badge">Coming soon</p>
-        <p class="lede">Projects coming soon. I'll add them here when there's something to open.</p>
-      </section>
+      <div id="lab" hidden></div>
     </div>
   </section>
 
@@ -1719,6 +1704,19 @@
         <p class="lede">I'm exploring rules-based, systematic trading ideas, and I want to backtest them before I risk any money.</p>
         <p class="advice">Not financial advice. This is what I'm learning, not a recommendation to buy or sell.</p>
       </section>
+
+      <section class="card reveal" id="downloads">
+        <h2>Free backtests</h2>
+        <p class="lede">Free Excel files of backtested profitable trades. No account.</p>
+        <ul class="download-list">
+          <li><a href="/downloads/oanda-gold-trades.xlsx" download="oanda-gold-trades.xlsx">Oanda gold trades</a></li>
+          <li><a href="/downloads/gold-trend-pullback.xlsx" download="gold-trend-pullback.xlsx">Gold trend pullback</a></li>
+          <li><a href="/downloads/gold-backtest-round-2.xlsx" download="gold-backtest-round-2.xlsx">Gold backtest round 2</a></li>
+          <li><a href="/downloads/gold-backtest-round-2-1.xlsx" download="gold-backtest-round-2-1.xlsx">Gold backtest round 2 (1)</a></li>
+          <li><a href="/downloads/gold-backtest-round-2-2.xlsx" download="gold-backtest-round-2-2.xlsx">Gold backtest round 2 (2)</a></li>
+          <li><a href="/downloads/eurusd-london-breakout.xlsx" download="eurusd-london-breakout.xlsx">EURUSD London breakout</a></li>
+        </ul>
+      </section>
     </div>
   </section>
 
@@ -1749,151 +1747,86 @@
     </div>
   </section>
 
-  <section class="panel" id="sports" role="tabpanel" aria-labelledby="tab-sports">
+  <section class="panel" id="lifestyle" role="tabpanel" aria-labelledby="tab-lifestyle">
     <header class="panel-banner">
       <div class="panel-banner-inner">
-        <h2>Sports &amp; Games</h2>
-        <p>The leagues, the matches, and the games I follow.</p>
+        <h2>Lifestyle</h2>
+        <p>Sports, games, staying active, and cooking at home.</p>
       </div>
     </header>
     <div class="wrap">
-      <section class="card reveal">
-        <h2>The daily watch</h2>
-        <p class="lede">I follow the day pretty closely, and I post NBA and NFL recaps and hot takes on <a href="https://x.com/kevmandin" target="_blank" rel="noopener">X</a>.</p>
-        <ul class="tool-strip" aria-label="Leagues and sports I follow">
-          <li>NFL</li>
-          <li>NBA</li>
-          <li>NHL</li>
-          <li>Champions League</li>
-          <li>UFC</li>
-          <li>Boxing</li>
-        </ul>
-      </section>
-
-      <section class="card reveal">
-        <h2>Games</h2>
-        <p class="lede">CS2 is the esport I watch. Team Spirit is my team, and I followed them through the PGL Major in Singapore in December 2026.</p>
-        <p>I'm also interested in Ragnarok New World.</p>
-      </section>
-
-      <section class="card reveal">
-        <h2>Tennis</h2>
-        <p class="lede">Tennis is the sport I play. I run the Killarney Prime Netters Club page on Facebook.</p>
-        <p><a class="btn btn-soft" href="https://www.facebook.com/profile.php?id=61579003895176" target="_blank" rel="noopener">Killarney Prime Netters Club</a></p>
-      </section>
-
-      <section class="card reveal">
-        <h2>Now playing / now watching</h2>
-        <p class="lede">A small box I update when the game, or the match, changes.</p>
-        <!-- Edit NOW_PLAYING and NOW_WATCHING in the EASY EDITS block of the page script. -->
-        <div class="now-grid">
-          <div class="now-card">
-            <h3>Now playing</h3>
-            <p id="now-playing" class="placeholder-line">I'll drop the current game here.</p>
-          </div>
-          <div class="now-card">
-            <h3>Now watching</h3>
-            <p id="now-watching" class="placeholder-line">I'll drop what I'm watching here.</p>
-          </div>
-        </div>
-      </section>
-    </div>
-  </section>
-
-  <section class="panel" id="fitness" role="tabpanel" aria-labelledby="tab-fitness">
-    <header class="panel-banner">
-      <div class="panel-banner-inner">
-        <h2>Fitness</h2>
-        <p>A health reset to close out 2026.</p>
-      </div>
-    </header>
-    <div class="wrap">
-      <section class="card reveal">
-        <h2>Health reset</h2>
-        <p class="lede">I started a health reset at the end of 2026.</p>
-        <h3>Eating better</h3>
-        <p>Leaner proteins more often: chicken, eggs, and tofu. Smaller portions of red meat, lots of water, and fewer sugary drinks.</p>
-        <h3>Recovery and mobility</h3>
-        <p>This fall I've been putting time into recovery and mobility work. I track my activity on my iPhone.</p>
-      </section>
-      <div class="split">
-        <section class="card reveal" id="fitness-goals">
-          <h2>Goals</h2>
-          <!-- Edit FITNESS_GOALS in the EASY EDITS block. One short goal per string. No step counts or weights. -->
-          <ul class="plain-list" id="goal-list">
-            <li class="placeholder-line">I'll add my current goals here.</li>
+      <div class="life-block" id="sports">
+        <p class="life-kicker">Sports &amp; Games</p>
+        <section class="card reveal">
+          <h2>The daily watch</h2>
+          <p class="lede">I follow the day pretty closely, and I post NBA and NFL recaps and hot takes on <a href="https://x.com/kevmandin" target="_blank" rel="noopener">X</a>.</p>
+          <ul class="tool-strip" aria-label="Leagues and sports I follow">
+            <li>NFL</li>
+            <li>NBA</li>
+            <li>NHL</li>
+            <li>Champions League</li>
+            <li>UFC</li>
+            <li>Boxing</li>
           </ul>
         </section>
-        <section class="card soon-card reveal" id="walk-spot">
-          <h2>Favourite walk spot</h2>
-          <p class="soon-badge" id="walk-spot-badge">Coming soon</p>
-          <!-- Edit WALK_SPOT in the EASY EDITS block. Leave it empty to keep Coming soon. -->
-          <p class="lede" id="walk-spot-text">I'll name the spot once I'm ready to share it.</p>
+
+        <section class="card reveal">
+          <h2>Games</h2>
+          <p class="lede">CS2 is the esport I watch. Team Spirit is my team, and I followed them through the PGL Major in Singapore in December 2026.</p>
+          <p>I'm also interested in Ragnarok New World.</p>
+        </section>
+
+        <section class="card reveal">
+          <h2>Tennis</h2>
+          <p class="lede">Tennis is the sport I play. I run the Killarney Prime Netters Club page on Facebook.</p>
+          <p><a class="btn btn-soft" href="https://www.facebook.com/profile.php?id=61579003895176" target="_blank" rel="noopener">Killarney Prime Netters Club</a></p>
+        </section>
+
+        <section class="card reveal" id="now-box" hidden>
+          <h2>Now playing / now watching</h2>
+          <p class="lede">A small box I update when the game, or the match, changes.</p>
+          <!-- Edit NOW_PLAYING and NOW_WATCHING in the EASY EDITS block of the page script. Leave both blank to keep this box hidden. -->
+          <div class="now-grid">
+            <div class="now-card" id="now-playing-card" hidden>
+              <h3>Now playing</h3>
+              <p id="now-playing"></p>
+            </div>
+            <div class="now-card" id="now-watching-card" hidden>
+              <h3>Now watching</h3>
+              <p id="now-watching"></p>
+            </div>
+          </div>
         </section>
       </div>
-    </div>
-  </section>
 
-  <section class="panel" id="kitchen" role="tabpanel" aria-labelledby="tab-kitchen">
-    <header class="panel-banner">
-      <div class="panel-banner-inner">
-        <h2>Kitchen</h2>
-        <p>Balanced plates at home.</p>
-      </div>
-    </header>
-    <div class="wrap">
-      <section class="card reveal">
-        <h2>What I'm cooking</h2>
-        <p class="lede">I cook at home, and I try to keep the plate balanced. Salmon with vegetables, and berries, is the kind of meal I like to make.</p>
-        <p class="fine">The pictures are placeholders. I'll swap in my own photos.</p>
-        <div class="plate-grid">
-          <article class="plate-card">
-            <!-- Placeholder art. Replace this div with <img class="plate-photo" src="your-photo.jpg" alt="Salmon with vegetables"> -->
-            <div class="plate-art">
-              <span class="plate-flag">Placeholder</span>
-              <svg viewBox="0 0 160 100" width="150" height="94" aria-hidden="true">
-                <ellipse cx="80" cy="84" rx="52" ry="10" fill="rgba(15,42,68,0.12)"/>
-                <ellipse cx="80" cy="50" rx="48" ry="30" fill="var(--surface)" stroke="var(--teal)" stroke-width="2"/>
-                <path d="M46 50c10-14 24-20 34-20 16 0 28 10 36 20-10 12-22 16-36 16-14 0-26-6-34-16z" fill="#e07a5f"/>
-                <circle cx="62" cy="64" r="5" fill="#3d9a6a"/>
-                <circle cx="100" cy="66" r="4" fill="#3d9a6a"/>
-                <circle cx="78" cy="70" r="3.5" fill="#7dba6a"/>
-              </svg>
-            </div>
-            <h3>Salmon with vegetables</h3>
-            <p>A home plate I like to cook: fish and plenty of vegetables.</p>
-          </article>
-          <article class="plate-card">
-            <!-- Placeholder art. Replace this div with <img class="plate-photo" src="your-photo.jpg" alt="Berries"> -->
-            <div class="plate-art">
-              <span class="plate-flag">Placeholder</span>
-              <svg viewBox="0 0 160 100" width="150" height="94" aria-hidden="true">
-                <ellipse cx="80" cy="86" rx="46" ry="8" fill="rgba(15,42,68,0.12)"/>
-                <path d="M42 58h76c-4 22-20 30-38 30S46 80 42 58z" fill="var(--surface)" stroke="var(--teal)" stroke-width="2"/>
-                <circle cx="66" cy="46" r="11" fill="#6b2d5b"/>
-                <circle cx="88" cy="42" r="11" fill="#8e3a6b"/>
-                <circle cx="78" cy="58" r="10" fill="#a33b55"/>
-                <circle cx="100" cy="56" r="8" fill="#6b2d5b"/>
-              </svg>
-            </div>
-            <h3>Berries</h3>
-            <p>Something bright on the side of a balanced meal.</p>
-          </article>
-          <article class="plate-card">
-            <!-- Placeholder frame. Replace this div with <img class="plate-photo" src="your-photo.jpg" alt="Describe the plate"> -->
-            <div class="plate-art">
-              <span class="plate-flag">Photo coming soon</span>
-              <svg viewBox="0 0 160 100" width="150" height="94" aria-hidden="true">
-                <rect x="36" y="22" width="88" height="62" rx="10" fill="none" stroke="var(--teal)" stroke-width="2" stroke-dasharray="5 4"/>
-                <circle cx="80" cy="50" r="12" fill="none" stroke="var(--teal)" stroke-width="2"/>
-                <circle cx="80" cy="50" r="4" fill="var(--teal)"/>
-              </svg>
-            </div>
-            <h3>Another plate</h3>
-            <p>I'll add another home-cooked plate here.</p>
-          </article>
+      <div class="life-block" id="fitness">
+        <p class="life-kicker">Fitness</p>
+        <section class="card reveal">
+          <h2>Staying active</h2>
+          <p class="lede">I cook balanced meals at home, stay active, and play tennis.</p>
+        </section>
+        <div class="split">
+          <section class="card reveal" id="fitness-goals" hidden>
+            <h2>Goals</h2>
+            <!-- Edit FITNESS_GOALS in the EASY EDITS block. One short goal per string. Leave [] to keep this card hidden. No step counts or weights. -->
+            <ul class="plain-list" id="goal-list"></ul>
+          </section>
+          <section class="card reveal" id="walk-spot" hidden>
+            <h2>Favourite walk spot</h2>
+            <p class="soon-badge" id="walk-spot-badge" hidden>Coming soon</p>
+            <!-- Edit WALK_SPOT in the EASY EDITS block. Leave it empty to keep this card hidden. -->
+            <p class="lede" id="walk-spot-text"></p>
+          </section>
         </div>
-      </section>
+      </div>
+
+      <div class="life-block" id="kitchen">
+        <p class="life-kicker">Kitchen</p>
+        <section class="card reveal">
+          <h2>What I'm cooking</h2>
+          <p class="lede">I cook at home, and I try to keep the plate balanced. Salmon with vegetables, and berries, is the kind of meal I like to make.</p>
+        </section>
+      </div>
     </div>
   </section>
 
@@ -1965,10 +1898,10 @@
 (function () {
   // =====================================================================
   //  EASY EDITS
-  //  NOW_PLAYING / NOW_WATCHING: a short label, or '' to keep the placeholder.
-  //  FITNESS_GOALS: one short goal per string. Leave [] until the goals are real.
+  //  NOW_PLAYING / NOW_WATCHING: a short label, or '' to keep that box hidden.
+  //  FITNESS_GOALS: one short goal per string. Leave [] to keep the goals card hidden.
   //    Do not add step counts, weights, or other numbers.
-  //  WALK_SPOT: a place name, or '' to keep "Coming soon".
+  //  WALK_SPOT: a place name, or '' to keep the walk-spot card hidden.
   //  DISCORD_USERNAME: the name people add on Discord. The button reads
   //    "Connect Discord" and copies that name. Leave '' only if
   //    there is no username yet.
@@ -1986,17 +1919,15 @@
   var DISCORD_USERNAME = 'kangkong';
 
   /* Keep this tab map in sync with the script in the document head. */
-  var TAB_IDS = ['about', 'work', 'learning', 'markets', 'videos', 'sports', 'fitness', 'kitchen', 'connect'];
-  var TAB_ALIAS = { experience: 'work', skills: 'work', education: 'work', lab: 'learning', games: 'sports' };
+  var TAB_IDS = ['about', 'work', 'learning', 'markets', 'videos', 'lifestyle', 'connect'];
+  var TAB_ALIAS = { experience: 'work', skills: 'work', education: 'work', lab: 'learning', games: 'lifestyle', sports: 'lifestyle', fitness: 'lifestyle', kitchen: 'lifestyle' };
   var TAB_TITLES = {
-    about: 'Kevin Mandin | Property Accountant',
+    about: 'Kevin Mandin | Residential Property Accountant',
     work: 'Work · Kevin Mandin',
     learning: 'Learning · Kevin Mandin',
     markets: 'Markets · Kevin Mandin',
     videos: 'Videos · Kevin Mandin',
-    sports: 'Sports & Games · Kevin Mandin',
-    fitness: 'Fitness · Kevin Mandin',
-    kitchen: 'Kitchen · Kevin Mandin',
+    lifestyle: 'Lifestyle · Kevin Mandin',
     connect: 'Connect · Kevin Mandin'
   };
 
@@ -2168,41 +2099,6 @@
 
   var themeBtn = document.getElementById('theme-toggle');
   var toTop = document.getElementById('to-top');
-  var downloads = document.getElementById('downloads');
-  var downloadsBtn = document.getElementById('downloads-toggle');
-  var downloadsMenu = document.getElementById('downloads-menu');
-
-  function setDownloads(open) {
-    if (!downloadsMenu || !downloadsBtn) return;
-    downloadsMenu.hidden = !open;
-    downloadsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-  }
-
-  if (downloadsBtn) {
-    downloadsBtn.addEventListener('click', function () {
-      var open = downloadsBtn.getAttribute('aria-expanded') !== 'true';
-      setDownloads(open);
-    });
-  }
-  if (downloadsMenu) {
-    var downloadLinks = downloadsMenu.querySelectorAll('a');
-    for (var n = 0; n < downloadLinks.length; n++) {
-      downloadLinks[n].addEventListener('click', function () { setDownloads(false); });
-    }
-  }
-  document.addEventListener('keydown', function (e) {
-    if (e.key !== 'Escape' || !downloadsBtn) return;
-    if (downloadsBtn.getAttribute('aria-expanded') === 'true') {
-      setDownloads(false);
-      downloadsBtn.focus();
-    }
-  });
-  document.addEventListener('click', function (e) {
-    if (!downloadsBtn || !downloads) return;
-    if (downloadsBtn.getAttribute('aria-expanded') === 'true' && !downloads.contains(e.target)) {
-      setDownloads(false);
-    }
-  });
 
   function currentTheme() {
     return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
@@ -2299,15 +2195,20 @@
   function fillEasyEdits() {
     var playing = document.getElementById('now-playing');
     var watching = document.getElementById('now-watching');
+    var playingCard = document.getElementById('now-playing-card');
+    var watchingCard = document.getElementById('now-watching-card');
+    var nowBox = document.getElementById('now-box');
     if (playing && NOW_PLAYING) {
       playing.textContent = NOW_PLAYING;
-      playing.classList.remove('placeholder-line');
+      if (playingCard) playingCard.hidden = false;
     }
     if (watching && NOW_WATCHING) {
       watching.textContent = NOW_WATCHING;
-      watching.classList.remove('placeholder-line');
+      if (watchingCard) watchingCard.hidden = false;
     }
+    if (nowBox && (NOW_PLAYING || NOW_WATCHING)) nowBox.hidden = false;
     var goals = document.getElementById('goal-list');
+    var goalsCard = document.getElementById('fitness-goals');
     if (goals && FITNESS_GOALS && FITNESS_GOALS.length) {
       var items = [];
       for (var i = 0; i < FITNESS_GOALS.length; i++) {
@@ -2319,6 +2220,7 @@
       if (items.length) {
         goals.textContent = '';
         for (var k = 0; k < items.length; k++) goals.appendChild(items[k]);
+        if (goalsCard) goalsCard.hidden = false;
       }
     }
     if (WALK_SPOT) {
@@ -2327,7 +2229,10 @@
       var card = document.getElementById('walk-spot');
       if (spot) spot.textContent = WALK_SPOT;
       if (badge) badge.hidden = true;
-      if (card) card.classList.remove('soon-card');
+      if (card) {
+        card.hidden = false;
+        card.classList.remove('soon-card');
+      }
     }
   }
   fillEasyEdits();
@@ -2435,7 +2340,6 @@
     document.title = TAB_TITLES[tabId] || TAB_TITLES.about;
     if (tabId === 'markets') loadMarketsEmbed();
     if (opts.scroll) scrollToPlace(scrollId, !!opts.smoothScroll);
-    setDownloads(false);
     syncHeaderHeight();
     requestAnimationFrame(revealVisible);
   }
