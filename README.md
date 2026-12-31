@@ -53,7 +53,7 @@ The site is an installable web app. `index.html` registers `sw.js` on HTTPS and 
 - `skyline.mp4` is never cached. Range requests go straight to the network.
 - Later requests for `manifest.webmanifest`, `sw.js`, and anything else use ordinary browser fetching.
 
-`CACHE_VERSION` at the top of `sw.js` (currently `km-pwa-v18`) is the cache name. **When a cached file changes, bump `CACHE_VERSION`.** The cached files are the `PRECACHE` list: `index.html`, `photo.jpg`, `bananas-field.jpg`, the five icon files, and `manifest.webmanifest`. A push that changes one of those files without a new version leaves returning visitors on the old copies. `bananas.jpg`, `kangkong.jpg`, `ocean.jpg`, `maple-leaf.jpg`, `skyline.mp4`, `skyline-poster.jpg`, this README, and `.cursor/rules/site.mdc` are not in that cache.
+`CACHE_VERSION` at the top of `sw.js` (currently `km-pwa-v19`) is the cache name. **When a cached file changes, bump `CACHE_VERSION`.** The cached files are the `PRECACHE` list: `index.html`, `photo.jpg`, `bananas-field.jpg`, the five icon files, and `manifest.webmanifest`. A push that changes one of those files without a new version leaves returning visitors on the old copies. `bananas.jpg`, `kangkong.jpg`, `ocean.jpg`, `maple-leaf.jpg`, `skyline.mp4`, `skyline-poster.jpg`, this README, and `.cursor/rules/site.mdc` are not in that cache.
 
 ### Other files in the repo
 
