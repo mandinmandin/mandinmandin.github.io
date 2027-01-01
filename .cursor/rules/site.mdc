@@ -36,7 +36,7 @@ Do not delete backup or preview files if any are added later. None are in the re
 
 When a cached file changes, bump `CACHE_VERSION` in `sw.js` in the same change.
 
-Cached files are the `PRECACHE` list: `index.html`, `photo.jpg`, `bananas-field.jpg`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`, `favicon-32.png`, and `manifest.webmanifest`. `skyline.mp4` is not cached. A docs-only edit does not need a version bump.
+Cached files are the `PRECACHE` list: `index.html`, `photo.jpg`, `bananas-field.jpg`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`, `favicon-32.png`, `favicon.ico`, and `manifest.webmanifest`. `skyline.mp4` is not cached. A docs-only edit does not need a version bump. Keep the monkey favicon and app icons. The header stays text-only. Icon `<link>` hrefs and manifest icon `src` values use `?v=monkey2` so browsers do not keep an older favicon.
 
 ## Verify
 
