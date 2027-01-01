@@ -238,12 +238,18 @@
   /* Backtests library on the Markets tab. */
   .backtest-disclaimer {
     margin: 14px 0 0;
-    padding: 14px 16px;
+    padding: 16px 18px;
     border-radius: 12px;
-    background: var(--surface-2);
-    border: 1px solid var(--line);
-    color: var(--text);
-    font-weight: 600;
+    background: #fff6e8;
+    border: 2px solid #d0892b;
+    color: #5a3b10;
+    font-weight: 700;
+    font-size: 1.02rem;
+  }
+  [data-theme="dark"] .backtest-disclaimer {
+    background: #3a2a14;
+    border-color: #e0a24a;
+    color: #ffe7c2;
   }
   .backtest-group { margin-top: 22px; }
   .backtest-group h3 {
@@ -332,6 +338,9 @@
     display: block;
     width: 100%;
     height: auto;
+    max-height: 520px;
+    object-fit: contain;
+    object-position: top center;
     margin: 12px 0 0;
     border-radius: 12px;
     border: 1px solid var(--line);
@@ -1916,7 +1925,6 @@
               <p class="backtest-summary">Same round-2 rules on gold and seven forex pairs. Results are in R after spread.</p>
               <p class="backtest-meta">Gold from Oct 6, seven forex pairs from Oct 8, through Dec 7, 2026 · M15</p>
               <p class="backtest-status">Tested</p>
-              <dl class="backtest-results"><div><dt>Trades</dt><dd></dd></div><div><dt>Win rate</dt><dd></dd></div><div><dt>Net R</dt><dd></dd></div><div><dt>Max DD</dt><dd></dd></div><div><dt>PF</dt><dd></dd></div></dl>
               <p class="backtest-summary">Gold 14 trades, +4.95R. EUR/USD 26 trades, +10.78R. GBP/USD −1.02R. USD/JPY +1.50R. AUD/USD +1.70R. USD/CAD −7.65R. GBP/JPY −2.45R. EUR/JPY −0.03R. Currency P/L, drawdown, and profit factor were not recorded.</p>
               <details>
                 <summary>How it runs</summary>
@@ -1958,8 +1966,8 @@
               <p class="backtest-summary">Same rules over 10 years. Most losses came in 2016–2021. 2022–2026 was profitable. The 1.5% compounding run lost money.</p>
               <p class="backtest-meta">XAU/USD · H1 · Dec 17, 2016–Dec 17, 2026</p>
               <p class="backtest-status">Tested</p>
-              <dl class="backtest-results"><div><dt>Trades</dt><dd>1,518</dd></div><div><dt>Win rate</dt><dd>29.2%</dd></div><div><dt>Net R</dt><dd></dd></div><div><dt>Max DD</dt><dd>90.2%</dd></div><div><dt>PF</dt><dd>0.89</dd></div></dl>
-              <p class="backtest-summary">Key results above are the 1.5% compounding run: −CA$1,398 from a CA$3,005 start. Fixed 1 oz: 1,521 trades, +CA$719.40, drawdown 53.2%, profit factor 1.05. Net R for the headline compounding run was not recorded as a single figure in the spec.</p>
+              <dl class="backtest-results"><div><dt>Trades</dt><dd>1,518</dd></div><div><dt>Win rate</dt><dd>29.2%</dd></div><div><dt>Max DD</dt><dd>90.2%</dd></div><div><dt>PF</dt><dd>0.89</dd></div></dl>
+              <p class="backtest-summary">Key results above are the 1.5% compounding run: −CA$1,398 from a CA$3,005 start. Fixed 1 oz: 1,521 trades, +CA$719.40, drawdown 53.2%, profit factor 1.05. A single net R figure for the compounding run was not recorded.</p>
               <details>
                 <summary>How it runs</summary>
                 <ul><li>Same rules as the gold H1 trend pullback. Start CA$3,005. Spread and slippage included. No financing.</li><li>1.5% compounding risk: 1,518 trades, 29.2% win, −CA$1,398, drawdown 90.2%, profit factor 0.89.</li><li>Fixed 1 oz: 1,521 trades, +CA$719.40, drawdown 53.2%, profit factor 1.05. Most losses were in 2016–2021; 2022–2026 was profitable.</li></ul>
@@ -1987,7 +1995,7 @@
               <p class="backtest-meta">USD/JPY and GBP/JPY · H4 with daily filters · 5 and 10 years through Dec 18, 2026</p>
               <p class="backtest-status">Tested</p>
               <dl class="backtest-results"><div><dt>Trades</dt><dd>107</dd></div><div><dt>Win rate</dt><dd>43.9%</dd></div><div><dt>Net R</dt><dd>+39.1R</dd></div><div><dt>Max DD</dt><dd>4.9%</dd></div><div><dt>PF</dt><dd>1.66</dd></div></dl>
-              <p class="backtest-summary">Key results are USD/JPY over 5 years. USD/JPY 10 years: 173 trades, 38.2% win, +33.3R, drawdown 9.8%, profit factor 1.32. GBP/JPY 10 years: 162 trades, +14.0R, profit factor 1.13. Win rate and drawdown for GBP/JPY 10 years were not recorded in the spec.</p>
+              <p class="backtest-summary">Key results are USD/JPY over 5 years. USD/JPY 10 years: 173 trades, 38.2% win, +33.3R, drawdown 9.8%, profit factor 1.32. GBP/JPY 10 years: 162 trades, +14.0R, profit factor 1.13. Win rate and drawdown for GBP/JPY 10 years were not recorded.</p>
               <details>
                 <summary>How it runs</summary>
                 <ul><li>Trend: long only. Daily EMA20 above EMA50, rising, ADX at least 25. H4 EMA20 above EMA50.</li><li>Entry: an H4 candle touches the EMA20–50 zone, closes above EMA20, and prints a bullish pin, engulfing, or rejection. Enter on the next H4 open.</li><li>Exits: stop 1.5× H4 ATR, target 2.5R, 30-bar time stop. Sizing 1% risk.</li><li>The downloadable file keeps R-based results. Currency balance columns were removed because the workbook does not recalculate from a starting-balance formula.</li></ul>
@@ -2006,7 +2014,7 @@
               <p class="backtest-summary">Moving the stop to breakeven made results worse in every version.</p>
               <p class="backtest-meta">XAU/USD · H1 · current 3R setup versus breakeven variants</p>
               <p class="backtest-status">Tested, not traded live</p>
-              <dl class="backtest-results"><div><dt>Trades</dt><dd></dd></div><div><dt>Win rate</dt><dd></dd></div><div><dt>Net R</dt><dd></dd></div><div><dt>Max DD</dt><dd></dd></div><div><dt>PF</dt><dd>0.76–0.89</dd></div></dl>
+              <dl class="backtest-results"><div><dt>PF</dt><dd>0.76–0.89</dd></div></dl>
               
               <details>
                 <summary>How it runs</summary>
@@ -2020,8 +2028,8 @@
               <p class="backtest-summary">None of 8 short-term strategies held up. The best had a profit factor of 0.98.</p>
               <p class="backtest-meta">XAU/USD · M5 and M15 · Nov 2024–Dec 2026</p>
               <p class="backtest-status">Tested, not traded live</p>
-              <dl class="backtest-results"><div><dt>Trades</dt><dd>204</dd></div><div><dt>Win rate</dt><dd></dd></div><div><dt>Net R</dt><dd></dd></div><div><dt>Max DD</dt><dd></dd></div><div><dt>PF</dt><dd>0.98</dd></div></dl>
-              <p class="backtest-summary">Key results are the best of the 8 strategies. Win rate, net R, and drawdown for that best strategy were not recorded in the spec.</p>
+              <dl class="backtest-results"><div><dt>Trades</dt><dd>204</dd></div><div><dt>PF</dt><dd>0.98</dd></div></dl>
+              <p class="backtest-summary">Key results are the best of the 8 strategies. Win rate, net R, and drawdown for that best strategy were not recorded.</p>
               <details>
                 <summary>How it runs</summary>
                 <ul><li>Eight short-term gold strategies on M5 and M15, November 2024 to December 2026.</li><li>None held up. The best had 204 trades and a profit factor of 0.98.</li></ul>
@@ -2034,11 +2042,9 @@
               <p class="backtest-summary">Every variant lost. The idea was rejected.</p>
               <p class="backtest-meta">EUR/USD · M1 and M5</p>
               <p class="backtest-status">Tested, not traded live</p>
-              <dl class="backtest-results"><div><dt>Trades</dt><dd></dd></div><div><dt>Win rate</dt><dd></dd></div><div><dt>Net R</dt><dd></dd></div><div><dt>Max DD</dt><dd></dd></div><div><dt>PF</dt><dd></dd></div></dl>
-              
               <details>
                 <summary>How it runs</summary>
-                <ul><li>EUR/USD scalping variants on M1 and M5.</li><li>Every variant lost. The idea was rejected. Headline trades, win rate, net R, drawdown, and profit factor were not recorded as a single spec figure.</li></ul>
+                <ul><li>EUR/USD scalping variants on M1 and M5.</li><li>Every variant lost. The idea was rejected. Headline trades, win rate, net R, drawdown, and profit factor were not recorded as one summary figure.</li></ul>
               </details>
               
               <div class="backtest-downloads"><a href="/downloads/backtests/eurusd-m1-m5-scalping-results.csv" download="eurusd-m1-m5-scalping-results.csv">Download CSV</a></div>
@@ -2048,8 +2054,8 @@
               <p class="backtest-summary">WTI H1 had a profit factor of 1.08. Nothing held up.</p>
               <p class="backtest-meta">WTI and Brent · includes H1 tests</p>
               <p class="backtest-status">Tested, not traded live</p>
-              <dl class="backtest-results"><div><dt>Trades</dt><dd></dd></div><div><dt>Win rate</dt><dd></dd></div><div><dt>Net R</dt><dd></dd></div><div><dt>Max DD</dt><dd></dd></div><div><dt>PF</dt><dd>1.08</dd></div></dl>
-              <p class="backtest-summary">Profit factor 1.08 is the WTI H1 figure from the spec. Other headline metrics were not recorded there.</p>
+              <dl class="backtest-results"><div><dt>PF</dt><dd>1.08</dd></div></dl>
+              <p class="backtest-summary">Profit factor 1.08 is the WTI H1 figure. Other headline metrics were not recorded.</p>
               <details>
                 <summary>How it runs</summary>
                 <ul><li>WTI and Brent oil strategy tests, including H1.</li><li>WTI H1 had a profit factor of 1.08. Nothing held up.</li></ul>
