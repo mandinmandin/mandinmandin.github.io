@@ -3,7 +3,7 @@
    - Icons, photo, banana background: cache-first (from precache).
    - skyline.mp4 (and any range request) is never cached; it always goes to the network.
    Bump CACHE_VERSION whenever cached files change. */
-var CACHE_VERSION = 'km-pwa-v20';
+var CACHE_VERSION = 'km-pwa-v21';
 var CACHE_NAME = 'km-site-' + CACHE_VERSION;
 var OFFLINE_PAGE = '/index.html';
 
@@ -16,6 +16,7 @@ var PRECACHE = [
   '/icon-maskable-512.png',
   '/apple-touch-icon.png',
   '/favicon-32.png',
+  '/favicon.ico',
   '/manifest.webmanifest'
 ];
 
@@ -26,7 +27,8 @@ var CACHE_FIRST_FILES = [
   '/icon-512.png',
   '/icon-maskable-512.png',
   '/apple-touch-icon.png',
-  '/favicon-32.png'
+  '/favicon-32.png',
+  '/favicon.ico'
 ];
 
 self.addEventListener('install', function (event) {
