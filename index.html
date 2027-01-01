@@ -334,17 +334,19 @@
   }
   .backtest-card details ul { padding-left: 1.15rem; }
   .backtest-card details li { margin: 0 0 4px; }
+  .backtest-chart-link {
+    display: block;
+    margin: 12px 0 0;
+    max-height: 520px;
+    overflow: auto;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #fff;
+  }
   .backtest-chart {
     display: block;
     width: 100%;
     height: auto;
-    max-height: 520px;
-    object-fit: contain;
-    object-position: top center;
-    margin: 12px 0 0;
-    border-radius: 12px;
-    border: 1px solid var(--line);
-    background: #fff;
   }
   .backtest-downloads {
     display: flex;
@@ -1972,7 +1974,7 @@
                 <summary>How it runs</summary>
                 <ul><li>Same rules as the gold H1 trend pullback. Start CA$3,005. Spread and slippage included. No financing.</li><li>1.5% compounding risk: 1,518 trades, 29.2% win, −CA$1,398, drawdown 90.2%, profit factor 0.89.</li><li>Fixed 1 oz: 1,521 trades, +CA$719.40, drawdown 53.2%, profit factor 1.05. Most losses were in 2016–2021; 2022–2026 was profitable.</li></ul>
               </details>
-              <img class="backtest-chart" src="/downloads/backtests/charts/chart_gold_trend_10y_equity.png" alt="Ten-year gold H1 trend backtest equity curves for 1.5 percent compounding risk and fixed 1 ounce" loading="lazy"><img class="backtest-chart" src="/downloads/backtests/charts/chart_gold_strategy_why_2017_2021.png" alt="Why the gold H1 trend strategy failed in 2017-2021 and worked in 2022-2026, shown in R" loading="lazy">
+              <a class="backtest-chart-link" href="/downloads/backtests/charts/chart_gold_trend_10y_equity.png" target="_blank" rel="noopener"><img class="backtest-chart" src="/downloads/backtests/charts/chart_gold_trend_10y_equity.png" alt="Ten-year gold H1 trend backtest equity curves for 1.5 percent compounding risk and fixed 1 ounce" loading="lazy"></a><a class="backtest-chart-link" href="/downloads/backtests/charts/chart_gold_strategy_why_2017_2021.png" target="_blank" rel="noopener"><img class="backtest-chart" src="/downloads/backtests/charts/chart_gold_strategy_why_2017_2021.png" alt="Why the gold H1 trend strategy failed in 2017-2021 and worked in 2022-2026, shown in R" loading="lazy"></a>
               <div class="backtest-downloads"><a href="/downloads/backtests/gold-h1-trend-10y.xlsx" download="gold-h1-trend-10y.xlsx">Download Excel</a><a href="/downloads/backtests/gold-h1-trend-10y-why.xlsx" download="gold-h1-trend-10y-why.xlsx">Download why explainer</a></div>
             </article>
             <article class="backtest-card" id="bt-08">
@@ -1986,7 +1988,7 @@
                 <summary>How it runs</summary>
                 <ul><li>Strategies: time-series momentum with 3/6/12-month lookbacks, SMA50/200 crossover, and Donchian 20/55 breakouts with a 2× ATR stop. Fixed 1 oz and 1.5% risk, including financing.</li><li>Best: monthly 3-month momentum at 1.5% risk. Donchian 55/20 with SMA200 filter was next. Low trade counts, and gold roughly tripled over the period.</li></ul>
               </details>
-              <img class="backtest-chart" src="/downloads/backtests/charts/chart_gold_daily_strategies_equity.png" alt="Ten-year gold daily strategy equity curves compared with the H1 trend backtest" loading="lazy">
+              <a class="backtest-chart-link" href="/downloads/backtests/charts/chart_gold_daily_strategies_equity.png" target="_blank" rel="noopener"><img class="backtest-chart" src="/downloads/backtests/charts/chart_gold_daily_strategies_equity.png" alt="Ten-year gold daily strategy equity curves compared with the H1 trend backtest" loading="lazy"></a>
               <div class="backtest-downloads"><a href="/downloads/backtests/gold-daily-strategies-10y.xlsx" download="gold-daily-strategies-10y.xlsx">Download Excel</a></div>
             </article>
             <article class="backtest-card" id="bt-09">
@@ -2020,7 +2022,7 @@
                 <summary>How it runs</summary>
                 <ul><li>Compared the current 3R setup with moving the stop to breakeven at +1R, +1.5R, and +2R.</li><li>Moving the stop to breakeven made results worse in every version. 10-year profit factor 0.76–0.89.</li></ul>
               </details>
-              <img class="backtest-chart" src="/downloads/backtests/charts/chart_gold_breakeven_stop_comparison.png" alt="Gold H1 trend-pullback breakeven stop versus current 3R setup" loading="lazy">
+              <a class="backtest-chart-link" href="/downloads/backtests/charts/chart_gold_breakeven_stop_comparison.png" target="_blank" rel="noopener"><img class="backtest-chart" src="/downloads/backtests/charts/chart_gold_breakeven_stop_comparison.png" alt="Gold H1 trend-pullback breakeven stop versus current 3R setup" loading="lazy"></a>
               <div class="backtest-downloads"><a href="/downloads/backtests/gold-breakeven-stop.xlsx" download="gold-breakeven-stop.xlsx">Download Excel</a></div>
             </article>
             <article class="backtest-card" id="bt-11">
@@ -2074,7 +2076,7 @@
                 <summary>How it runs</summary>
                 <ul><li>Strategies: daily Donchian 20 with EMA50 filter, 2× ATR stop, 3× ATR trailing; daily RSI(2) mean reversion; overnight-range breakout 09:00–14:00 ET; daily NR7; gold-style H1 trend pullback; H4 Donchian.</li><li>Sizing: start CA$3,000, 1% risk, whole barrels, 80% margin cap.</li><li>Best was daily Donchian after financing. No reliable edge.</li></ul>
               </details>
-              <img class="backtest-chart" src="/downloads/backtests/charts/chart_usoil_strategies_backtest.png" alt="US Oil six-strategy backtest equity curves and yearly R" loading="lazy">
+              <a class="backtest-chart-link" href="/downloads/backtests/charts/chart_usoil_strategies_backtest.png" target="_blank" rel="noopener"><img class="backtest-chart" src="/downloads/backtests/charts/chart_usoil_strategies_backtest.png" alt="US Oil six-strategy backtest equity curves and yearly R" loading="lazy"></a>
               <div class="backtest-downloads"><a href="/downloads/backtests/us-oil-multi-strategy.xlsx" download="us-oil-multi-strategy.xlsx">Download Excel</a></div>
             </article>
             <article class="backtest-card" id="bt-15">
@@ -2088,7 +2090,7 @@
                 <summary>How it runs</summary>
                 <ul><li>Strategies: gold-style H1 pullback, daily Donchian, daily RSI(2), NY opening-range breakout, H4 pullback rejection, daily NR7/inside bar, and wider Donchian and intraday searches.</li><li>Sizing: start CA$3,000, 1% risk, 80% margin cap.</li><li>Best: H1 Donchian 96 long-only, 2× ATR trailing, no fixed target. Verdict: not for live trading.</li></ul>
               </details>
-              <img class="backtest-chart" src="/downloads/backtests/charts/chart_usnasdaq_strategies_backtest.png" alt="Nasdaq 100 strategy backtest equity curves and yearly R" loading="lazy">
+              <a class="backtest-chart-link" href="/downloads/backtests/charts/chart_usnasdaq_strategies_backtest.png" target="_blank" rel="noopener"><img class="backtest-chart" src="/downloads/backtests/charts/chart_usnasdaq_strategies_backtest.png" alt="Nasdaq 100 strategy backtest equity curves and yearly R" loading="lazy"></a>
               <div class="backtest-downloads"><a href="/downloads/backtests/nasdaq100-strategies.xlsx" download="nasdaq100-strategies.xlsx">Download Excel</a></div>
             </article>
             <article class="backtest-card" id="bt-16">
@@ -2102,7 +2104,7 @@
                 <summary>How it runs</summary>
                 <ul><li>Same windows, sizing, and strategy set as the Nasdaq tests. Start CA$3,000, 1% risk, 80% margin cap.</li><li>Best S&P 500: daily RSI(2) below 10, long only above SMA200, 3× ATR stop, exit above SMA5 or after 10 bars.</li><li>Best US 30: H1 Donchian. Verdict: not for live trading.</li></ul>
               </details>
-              <img class="backtest-chart" src="/downloads/backtests/charts/chart_us_indices_spx500_us30_backtest.png" alt="S&P 500 and US 30 strategy backtest equity curves and yearly R" loading="lazy">
+              <a class="backtest-chart-link" href="/downloads/backtests/charts/chart_us_indices_spx500_us30_backtest.png" target="_blank" rel="noopener"><img class="backtest-chart" src="/downloads/backtests/charts/chart_us_indices_spx500_us30_backtest.png" alt="S&P 500 and US 30 strategy backtest equity curves and yearly R" loading="lazy"></a>
               <div class="backtest-downloads"><a href="/downloads/backtests/sp500-us30-strategies.xlsx" download="sp500-us30-strategies.xlsx">Download Excel</a></div>
             </article>
             <article class="backtest-card" id="bt-17">
@@ -2116,7 +2118,7 @@
                 <summary>How it runs</summary>
                 <ul><li>Simulated scan at 9 PM PT Sunday–Thursday. A market qualifies with a daily EMA20/50 trend, daily ADX at least 25, H4 agreement, and spread at most 2.5% of daily ATR.</li><li>Variant A: first H4 rejection candle in the EMA20–50 zone. Variant B: limit at H4 EMA20, good for 24 hours. Stop 1.5× H4 ATR, target 2.5R or 3R, 30-bar time stop.</li><li>Sizing: start CA$3,000, 1% or 0.75% risk, one position per market, usually max 2–3 open. Not adopted.</li></ul>
               </details>
-              <img class="backtest-chart" src="/downloads/backtests/charts/chart_oanda_scan_pullback_backtest.png" alt="OANDA scan-to-pullback backtest equity curves and R by category and year" loading="lazy">
+              <a class="backtest-chart-link" href="/downloads/backtests/charts/chart_oanda_scan_pullback_backtest.png" target="_blank" rel="noopener"><img class="backtest-chart" src="/downloads/backtests/charts/chart_oanda_scan_pullback_backtest.png" alt="OANDA scan-to-pullback backtest equity curves and R by category and year" loading="lazy"></a>
               <div class="backtest-downloads"><a href="/downloads/backtests/oanda-nightly-scan-pullback.xlsx" download="oanda-nightly-scan-pullback.xlsx">Download Excel</a><a href="/downloads/backtests/oanda-nightly-scan-variants.csv" download="oanda-nightly-scan-variants.csv">Download variants CSV</a></div>
             </article>
           </div>
