@@ -210,7 +210,7 @@
   [data-theme="light"] .icon-sun { display: none; }
   [data-theme="dark"] .icon-moon { display: none; }
 
-  /* Free backtest downloads live on the Markets tab. */
+  /* Backtests library lives on the Markets tab. */
   .download-list {
     list-style: none;
     margin: 14px 0 0;
@@ -233,6 +233,142 @@
   .download-list a:hover { border-color: var(--teal-soft); color: var(--teal-soft); }
   @media (min-width: 640px) {
     .download-list { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* Backtests library on the Markets tab. */
+  .backtest-disclaimer {
+    margin: 14px 0 0;
+    padding: 16px 18px;
+    border-radius: 12px;
+    background: #fff6e8;
+    border: 2px solid #d0892b;
+    color: #5a3b10;
+    font-weight: 700;
+    font-size: 1.02rem;
+  }
+  [data-theme="dark"] .backtest-disclaimer {
+    background: #3a2a14;
+    border-color: #e0a24a;
+    color: #ffe7c2;
+  }
+  .backtest-group { margin-top: 22px; }
+  .backtest-group h3 {
+    margin: 0 0 12px;
+    font-size: 1.15rem;
+    color: var(--navy);
+  }
+  .backtest-grid {
+    display: grid;
+    gap: 14px;
+  }
+  .backtest-card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface-2);
+    padding: 16px;
+  }
+  .backtest-card h4 {
+    margin: 0 0 6px;
+    font-size: 1.05rem;
+    color: var(--text);
+  }
+  .backtest-summary { margin: 0 0 8px; color: var(--text); }
+  .backtest-meta {
+    margin: 0 0 10px;
+    color: var(--muted);
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+  .backtest-status {
+    display: inline-block;
+    margin: 0 0 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--chip);
+    color: var(--chip-text);
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+  .backtest-results {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0 0 12px;
+  }
+  .backtest-results div {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 8px 10px;
+  }
+  .backtest-results dt {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .backtest-results dd {
+    margin: 2px 0 0;
+    font-weight: 700;
+    min-height: 1.2em;
+  }
+  .backtest-card details {
+    border-top: 1px solid var(--line);
+    padding-top: 8px;
+    margin-top: 4px;
+  }
+  .backtest-card summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--teal-soft);
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+  }
+  .backtest-card details p,
+  .backtest-card details ul {
+    margin: 8px 0 0;
+    color: var(--text);
+  }
+  .backtest-card details ul { padding-left: 1.15rem; }
+  .backtest-card details li { margin: 0 0 4px; }
+  .backtest-chart-link {
+    display: block;
+    margin: 12px 0 0;
+    max-height: 520px;
+    overflow: auto;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #fff;
+  }
+  .backtest-chart {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .backtest-downloads {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .backtest-downloads a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .backtest-downloads a:hover { border-color: var(--teal-soft); color: var(--teal-soft); }
+  @media (min-width: 640px) {
+    .backtest-results { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   }
 
   /* ——— Hero ——— */
@@ -1737,16 +1873,256 @@
       </section>
 
       <section class="card reveal" id="downloads">
-        <h2>Free backtests</h2>
-        <p class="lede">Free Excel files of backtested profitable trades. No account.</p>
-        <ul class="download-list">
-          <li><a href="/downloads/oanda-gold-trades.xlsx" download="oanda-gold-trades.xlsx">Oanda gold trades</a></li>
-          <li><a href="/downloads/gold-trend-pullback.xlsx" download="gold-trend-pullback.xlsx">Gold trend pullback</a></li>
-          <li><a href="/downloads/gold-backtest-round-2.xlsx" download="gold-backtest-round-2.xlsx">Gold backtest round 2</a></li>
-          <li><a href="/downloads/gold-backtest-round-2-1.xlsx" download="gold-backtest-round-2-1.xlsx">Gold backtest round 2 (1)</a></li>
-          <li><a href="/downloads/gold-backtest-round-2-2.xlsx" download="gold-backtest-round-2-2.xlsx">Gold backtest round 2 (2)</a></li>
-          <li><a href="/downloads/eurusd-london-breakout.xlsx" download="eurusd-london-breakout.xlsx">EURUSD London breakout</a></li>
-        </ul>
+        <h2>Backtests</h2>
+        <p class="lede">Free files from my strategy backtests. Some made money, some didn't.</p>
+        <p class="backtest-disclaimer">These are backtests only. Past results don't predict future results. Some lost money. Not financial advice.</p>
+        <div class="backtest-group">
+          <h3>Strategies I tested</h3>
+          <div class="backtest-grid">
+            
+            <article class="backtest-card" id="bt-01">
+              <h4>Gold Trend Pullback (Round 1)</h4>
+              <p class="backtest-summary">H1 trend filter with M15 pullback entries. Small profit after costs, with a modest profit factor.</p>
+              <p class="backtest-meta">XAU/USD · M15 entries, H1 trend · Jun 5–Dec 4, 2026</p>
+              <p class="backtest-status">Tested</p>
+              <dl class="backtest-results"><div><dt>Trades</dt><dd>136</dd></div><div><dt>Win rate</dt><dd>33.1%</dd></div><div><dt>Net R</dt><dd>+5.44R</dd></div><div><dt>Max DD</dt><dd>CA$188.53 (8.3%)</dd></div><div><dt>PF</dt><dd>1.12</dd></div></dl>
+              
+              <details>
+                <summary>How it runs</summary>
+                <ul><li>Entry: wait for an H1 close beyond a rising or falling EMA50, and skip choppy markets. On M15, wait for a pullback to EMA20 with RSI 40–50 for longs or 50–60 for shorts, then enter on a close beyond the prior bar.</li><li>Exits: stop at the 5-bar extreme plus or minus 0.1 ATR; skip if the stop is wider than 1.5 ATR. Target 2R, or an H1 swing if that swing is 1.5–2R away. Move to breakeven at +1R. Also exit on an H1 close back through EMA50, after 4 hours, or before the weekend.</li><li>Sizing and filters: start CA$2,000, 1% risk. Max 3 entries a day, stop after 2 losses. No entries from 2–4 PM or within 30 minutes of NFP, CPI, or FOMC.</li></ul>
+              </details>
+              
+              <div class="backtest-downloads"><a href="/downloads/backtests/gold-trend-pullback-round1.xlsx" download="gold-trend-pullback-round1.xlsx">Download Excel</a></div>
+            </article>
+            <article class="backtest-card" id="bt-02">
+              <h4>Gold London Asian-Range Breakout (Round 2)</h4>
+              <p class="backtest-summary">London-open break of the Asian range. Best of the 2026 gold rounds, with a sizing caveat at CA$2,000.</p>
+              <p class="backtest-meta">XAU/USD · M15 · Jun 5–Dec 4, 2026</p>
+              <p class="backtest-status">Being forward-tested on a demo account</p>
+              <dl class="backtest-results"><div><dt>Trades</dt><dd>44</dd></div><div><dt>Win rate</dt><dd>50%</dd></div><div><dt>Net R</dt><dd>+11.05R</dd></div><div><dt>Max DD</dt><dd>7%</dd></div><div><dt>PF</dt><dd>1.89</dd></div></dl>
+              
+              <details>
+                <summary>How it runs</summary>
+                <ul><li>Entry: Asian range from the 17:00–23:45 PT M15 bars. Take the first M15 close outside that range between 00:00 and 03:00 PT, one attempt a day.</li><li>Exits: stop at the range midpoint; skip if the stop is wider than 4 ATR. Target 2R, 6-hour time stop, and a weekend close.</li><li>Sizing and filters: start CA$2,000, 1% risk, minimum 1 unit. Same daily and news filters as round 1.</li><li>Caveat: at CA$2,000 each trade was 1 unit and risked about 1.55% on average. With exact 1% risk the result was +CA$227.80, drawdown 5.9%, profit factor 1.68.</li></ul>
+              </details>
+              
+              <div class="backtest-downloads"><a href="/downloads/backtests/gold-london-asian-breakout-round2.xlsx" download="gold-london-asian-breakout-round2.xlsx">Download Excel</a></div>
+            </article>
+            <article class="backtest-card" id="bt-03">
+              <h4>EUR/USD London Breakout</h4>
+              <p class="backtest-summary">Same round-2 rules on EUR/USD. Modest profit, and all of it came from shorts.</p>
+              <p class="backtest-meta">EUR/USD · M15 · Jun 5–Dec 4, 2026</p>
+              <p class="backtest-status">Tested, not added to live or demo trading</p>
+              <dl class="backtest-results"><div><dt>Trades</dt><dd>87</dd></div><div><dt>Win rate</dt><dd>46%</dd></div><div><dt>Net R</dt><dd>+9.88R</dd></div><div><dt>Max DD</dt><dd>CA$189.02 (5.9%)</dd></div><div><dt>PF</dt><dd>1.24</dd></div></dl>
+              
+              <details>
+                <summary>How it runs</summary>
+                <ul><li>Entry, exits, and filters: same rules as the gold London Asian-range breakout.</li><li>Sizing: start CA$3,000. Result +CA$292.84. All of the profit came from shorts.</li></ul>
+              </details>
+              
+              <div class="backtest-downloads"><a href="/downloads/backtests/eurusd-london-breakout.xlsx" download="eurusd-london-breakout.xlsx">Download Excel</a></div>
+            </article>
+            <article class="backtest-card" id="bt-04">
+              <h4>London Breakout across 8 FOREX.com markets</h4>
+              <p class="backtest-summary">Same round-2 rules on gold and seven forex pairs. Results are in R after spread.</p>
+              <p class="backtest-meta">Gold from Oct 6, seven forex pairs from Oct 8, through Dec 7, 2026 · M15</p>
+              <p class="backtest-status">Tested</p>
+              <p class="backtest-summary">Gold 14 trades, +4.95R. EUR/USD 26 trades, +10.78R. GBP/USD −1.02R. USD/JPY +1.50R. AUD/USD +1.70R. USD/CAD −7.65R. GBP/JPY −2.45R. EUR/JPY −0.03R. Currency P/L, drawdown, and profit factor were not recorded.</p>
+              <details>
+                <summary>How it runs</summary>
+                <ul><li>Entry and exits: same rules as the gold London Asian-range breakout.</li><li>Results are in R after spread. Currency profit, drawdown, and profit factor were not recorded.</li></ul>
+              </details>
+              
+              <div class="backtest-downloads"><a href="/downloads/backtests/london-breakout-8-markets-summary.csv" download="london-breakout-8-markets-summary.csv">Download summary CSV</a><a href="/downloads/backtests/london-breakout-8-markets-trades.csv" download="london-breakout-8-markets-trades.csv">Download trades CSV</a></div>
+            </article>
+            <article class="backtest-card" id="bt-05">
+              <h4>Gold H1 Trend Pullback, 2024–2026</h4>
+              <p class="backtest-summary">H4 trend with H1 pullback entries. Profitable on gold over this window. The same rules lost on EUR/USD.</p>
+              <p class="backtest-meta">XAU/USD · H4 trend, H1 entries · Jan 24, 2024–Dec 2, 2026</p>
+              <p class="backtest-status">I trade this strategy</p>
+              <dl class="backtest-results"><div><dt>Trades</dt><dd>438</dd></div><div><dt>Win rate</dt><dd>35.2%</dd></div><div><dt>Net R</dt><dd>+93.5R</dd></div><div><dt>Max DD</dt><dd>CA$588.10</dd></div><div><dt>PF</dt><dd>1.25</dd></div></dl>
+              
+              <details>
+                <summary>How it runs</summary>
+                <ul><li>Trend: on H4, EMA50 on the correct side of EMA200, close on the same side of EMA50, and EMA50 sloping that way over 6 bars.</li><li>Entry: on H1, a pullback to EMA20 or a retest of a broken 5/5 swing pivot within ±0.25 ATR, then an engulfing candle, pin bar, or RSI turn. Enter on the next H1 open.</li><li>Exits: stop 1.5× H1 ATR14, target 3R, no breakeven. Close after 72 H1 bars or late Friday. No entries late Friday or Sunday. One trade at a time.</li><li>Sizing: fixed 1 oz. Result +CA$1,960. The same rules on EUR/USD H1: 455 trades, −50.1R, profit factor 0.79.</li></ul>
+              </details>
+              
+              <div class="backtest-downloads"><a href="/downloads/backtests/gold-h1-trend-pullback-2024-2026.xlsx" download="gold-h1-trend-pullback-2024-2026.xlsx">Download Excel</a><a href="/downloads/backtests/gold-vs-eurusd-results-summary.csv" download="gold-vs-eurusd-results-summary.csv">Download gold vs EUR/USD summary</a><a href="/downloads/backtests/gold-vs-eurusd-results-grid.csv" download="gold-vs-eurusd-results-grid.csv">Download gold vs EUR/USD grid</a></div>
+            </article>
+            <article class="backtest-card" id="bt-06">
+              <h4>Gold H1 Take-Profit Comparison</h4>
+              <p class="backtest-summary">Same gold H1 rules and dates as the 2024–2026 test, with targets from 1R to 3R. 3R was best.</p>
+              <p class="backtest-meta">XAU/USD · H1 · same dates as the 2024–2026 trend pullback</p>
+              <p class="backtest-status">Tested</p>
+              <dl class="backtest-results"><div><dt>Trades</dt><dd>438</dd></div><div><dt>Win rate</dt><dd>35.16%</dd></div><div><dt>Net R</dt><dd>+83.66R</dd></div><div><dt>Max DD</dt><dd>CA$599</dd></div><div><dt>PF</dt><dd>1.22</dd></div></dl>
+              
+              <details>
+                <summary>How it runs</summary>
+                <ul><li>Same rules and dates as the gold H1 trend pullback. Only the take-profit target changes, from 1R to 3R. Slippage is included.</li><li>3R: 438 trades, 35.16% win, +CA$1,773 (+83.66R), drawdown CA$599, profit factor 1.22.</li><li>1R: 650 trades, 51.85% win, −CA$89.26, profit factor 0.99. 3R was best.</li></ul>
+              </details>
+              
+              <div class="backtest-downloads"><a href="/downloads/backtests/gold-h1-target-comparison.xlsx" download="gold-h1-target-comparison.xlsx">Download Excel</a></div>
+            </article>
+            <article class="backtest-card" id="bt-07">
+              <h4>Gold H1 Trend Pullback, 10 years</h4>
+              <p class="backtest-summary">Same rules over 10 years. Most losses came in 2016–2021. 2022–2026 was profitable. The 1.5% compounding run lost money.</p>
+              <p class="backtest-meta">XAU/USD · H1 · Dec 17, 2016–Dec 17, 2026</p>
+              <p class="backtest-status">Tested</p>
+              <dl class="backtest-results"><div><dt>Trades</dt><dd>1,518</dd></div><div><dt>Win rate</dt><dd>29.2%</dd></div><div><dt>Max DD</dt><dd>90.2%</dd></div><div><dt>PF</dt><dd>0.89</dd></div></dl>
+              <p class="backtest-summary">Key results above are the 1.5% compounding run: −CA$1,398 from a CA$3,005 start. Fixed 1 oz: 1,521 trades, +CA$719.40, drawdown 53.2%, profit factor 1.05. A single net R figure for the compounding run was not recorded.</p>
+              <details>
+                <summary>How it runs</summary>
+                <ul><li>Same rules as the gold H1 trend pullback. Start CA$3,005. Spread and slippage included. No financing.</li><li>1.5% compounding risk: 1,518 trades, 29.2% win, −CA$1,398, drawdown 90.2%, profit factor 0.89.</li><li>Fixed 1 oz: 1,521 trades, +CA$719.40, drawdown 53.2%, profit factor 1.05. Most losses were in 2016–2021; 2022–2026 was profitable.</li></ul>
+              </details>
+              <a class="backtest-chart-link" href="/downloads/backtests/charts/chart_gold_trend_10y_equity.png" target="_blank" rel="noopener"><img class="backtest-chart" src="/downloads/backtests/charts/chart_gold_trend_10y_equity.png" alt="Ten-year gold H1 trend backtest equity curves for 1.5 percent compounding risk and fixed 1 ounce" loading="lazy"></a><a class="backtest-chart-link" href="/downloads/backtests/charts/chart_gold_strategy_why_2017_2021.png" target="_blank" rel="noopener"><img class="backtest-chart" src="/downloads/backtests/charts/chart_gold_strategy_why_2017_2021.png" alt="Why the gold H1 trend strategy failed in 2017-2021 and worked in 2022-2026, shown in R" loading="lazy"></a>
+              <div class="backtest-downloads"><a href="/downloads/backtests/gold-h1-trend-10y.xlsx" download="gold-h1-trend-10y.xlsx">Download Excel</a><a href="/downloads/backtests/gold-h1-trend-10y-why.xlsx" download="gold-h1-trend-10y-why.xlsx">Download why explainer</a></div>
+            </article>
+            <article class="backtest-card" id="bt-08">
+              <h4>Gold Daily Strategies, 10 years</h4>
+              <p class="backtest-summary">Daily momentum, moving-average, and Donchian tests. Best results had low trade counts, and gold roughly tripled over the period.</p>
+              <p class="backtest-meta">XAU/USD · daily · Dec 17, 2016–Dec 17, 2026</p>
+              <p class="backtest-status">Tested</p>
+              <dl class="backtest-results"><div><dt>Trades</dt><dd>27</dd></div><div><dt>Win rate</dt><dd>40.7%</dd></div><div><dt>Net R</dt><dd>+38.4R</dd></div><div><dt>Max DD</dt><dd>17.5%</dd></div><div><dt>PF</dt><dd>2.74</dd></div></dl>
+              <p class="backtest-summary">Key results are monthly 3-month momentum at 1.5% risk: +CA$1,863. Donchian 55/20 with SMA200 filter: 37 trades, +CA$1,178, drawdown 14.1%, profit factor 2.44. Caveat: low trade counts.</p>
+              <details>
+                <summary>How it runs</summary>
+                <ul><li>Strategies: time-series momentum with 3/6/12-month lookbacks, SMA50/200 crossover, and Donchian 20/55 breakouts with a 2× ATR stop. Fixed 1 oz and 1.5% risk, including financing.</li><li>Best: monthly 3-month momentum at 1.5% risk. Donchian 55/20 with SMA200 filter was next. Low trade counts, and gold roughly tripled over the period.</li></ul>
+              </details>
+              <a class="backtest-chart-link" href="/downloads/backtests/charts/chart_gold_daily_strategies_equity.png" target="_blank" rel="noopener"><img class="backtest-chart" src="/downloads/backtests/charts/chart_gold_daily_strategies_equity.png" alt="Ten-year gold daily strategy equity curves compared with the H1 trend backtest" loading="lazy"></a>
+              <div class="backtest-downloads"><a href="/downloads/backtests/gold-daily-strategies-10y.xlsx" download="gold-daily-strategies-10y.xlsx">Download Excel</a></div>
+            </article>
+            <article class="backtest-card" id="bt-09">
+              <h4>USD/JPY 4H Pullback + Rejection, with GBP/JPY</h4>
+              <p class="backtest-summary">Long-only 4H pullback with daily filters. USD/JPY was the stronger pair. Site figures are in R, percent, win rate, and profit factor only.</p>
+              <p class="backtest-meta">USD/JPY and GBP/JPY · H4 with daily filters · 5 and 10 years through Dec 18, 2026</p>
+              <p class="backtest-status">Tested</p>
+              <dl class="backtest-results"><div><dt>Trades</dt><dd>107</dd></div><div><dt>Win rate</dt><dd>43.9%</dd></div><div><dt>Net R</dt><dd>+39.1R</dd></div><div><dt>Max DD</dt><dd>4.9%</dd></div><div><dt>PF</dt><dd>1.66</dd></div></dl>
+              <p class="backtest-summary">Key results are USD/JPY over 5 years. USD/JPY 10 years: 173 trades, 38.2% win, +33.3R, drawdown 9.8%, profit factor 1.32. GBP/JPY 10 years: 162 trades, +14.0R, profit factor 1.13. Win rate and drawdown for GBP/JPY 10 years were not recorded.</p>
+              <details>
+                <summary>How it runs</summary>
+                <ul><li>Trend: long only. Daily EMA20 above EMA50, rising, ADX at least 25. H4 EMA20 above EMA50.</li><li>Entry: an H4 candle touches the EMA20–50 zone, closes above EMA20, and prints a bullish pin, engulfing, or rejection. Enter on the next H4 open.</li><li>Exits: stop 1.5× H4 ATR, target 2.5R, 30-bar time stop. Sizing 1% risk.</li><li>The downloadable file keeps R-based results. Currency balance columns were removed because the workbook does not recalculate from a starting-balance formula.</li></ul>
+              </details>
+              
+              <div class="backtest-downloads"><a href="/downloads/backtests/usdjpy-gbpjpy-4h-pullback.xlsx" download="usdjpy-gbpjpy-4h-pullback.xlsx">Download Excel</a></div>
+            </article>
+          </div>
+        </div>
+        <div class="backtest-group">
+          <h3>Tested, not traded live</h3>
+          <div class="backtest-grid">
+            
+            <article class="backtest-card" id="bt-10">
+              <h4>Gold breakeven-stop test</h4>
+              <p class="backtest-summary">Moving the stop to breakeven made results worse in every version.</p>
+              <p class="backtest-meta">XAU/USD · H1 · current 3R setup versus breakeven variants</p>
+              <p class="backtest-status">Tested, not traded live</p>
+              <dl class="backtest-results"><div><dt>PF</dt><dd>0.76–0.89</dd></div></dl>
+              
+              <details>
+                <summary>How it runs</summary>
+                <ul><li>Compared the current 3R setup with moving the stop to breakeven at +1R, +1.5R, and +2R.</li><li>Moving the stop to breakeven made results worse in every version. 10-year profit factor 0.76–0.89.</li></ul>
+              </details>
+              <a class="backtest-chart-link" href="/downloads/backtests/charts/chart_gold_breakeven_stop_comparison.png" target="_blank" rel="noopener"><img class="backtest-chart" src="/downloads/backtests/charts/chart_gold_breakeven_stop_comparison.png" alt="Gold H1 trend-pullback breakeven stop versus current 3R setup" loading="lazy"></a>
+              <div class="backtest-downloads"><a href="/downloads/backtests/gold-breakeven-stop.xlsx" download="gold-breakeven-stop.xlsx">Download Excel</a></div>
+            </article>
+            <article class="backtest-card" id="bt-11">
+              <h4>Gold short-term M5 and M15 strategies</h4>
+              <p class="backtest-summary">None of 8 short-term strategies held up. The best had a profit factor of 0.98.</p>
+              <p class="backtest-meta">XAU/USD · M5 and M15 · Nov 2024–Dec 2026</p>
+              <p class="backtest-status">Tested, not traded live</p>
+              <dl class="backtest-results"><div><dt>Trades</dt><dd>204</dd></div><div><dt>PF</dt><dd>0.98</dd></div></dl>
+              <p class="backtest-summary">Key results are the best of the 8 strategies. Win rate, net R, and drawdown for that best strategy were not recorded.</p>
+              <details>
+                <summary>How it runs</summary>
+                <ul><li>Eight short-term gold strategies on M5 and M15, November 2024 to December 2026.</li><li>None held up. The best had 204 trades and a profit factor of 0.98.</li></ul>
+              </details>
+              
+              <div class="backtest-downloads"><a href="/downloads/backtests/gold-short-term-m5-m15.xlsx" download="gold-short-term-m5-m15.xlsx">Download Excel</a></div>
+            </article>
+            <article class="backtest-card" id="bt-12">
+              <h4>EUR/USD M1 and M5 scalping</h4>
+              <p class="backtest-summary">Every variant lost. The idea was rejected.</p>
+              <p class="backtest-meta">EUR/USD · M1 and M5</p>
+              <p class="backtest-status">Tested, not traded live</p>
+              <details>
+                <summary>How it runs</summary>
+                <ul><li>EUR/USD scalping variants on M1 and M5.</li><li>Every variant lost. The idea was rejected. Headline trades, win rate, net R, drawdown, and profit factor were not recorded as one summary figure.</li></ul>
+              </details>
+              
+              <div class="backtest-downloads"><a href="/downloads/backtests/eurusd-m1-m5-scalping-results.csv" download="eurusd-m1-m5-scalping-results.csv">Download CSV</a></div>
+            </article>
+            <article class="backtest-card" id="bt-13">
+              <h4>WTI and Brent oil</h4>
+              <p class="backtest-summary">WTI H1 had a profit factor of 1.08. Nothing held up.</p>
+              <p class="backtest-meta">WTI and Brent · includes H1 tests</p>
+              <p class="backtest-status">Tested, not traded live</p>
+              <dl class="backtest-results"><div><dt>PF</dt><dd>1.08</dd></div></dl>
+              <p class="backtest-summary">Profit factor 1.08 is the WTI H1 figure. Other headline metrics were not recorded.</p>
+              <details>
+                <summary>How it runs</summary>
+                <ul><li>WTI and Brent oil strategy tests, including H1.</li><li>WTI H1 had a profit factor of 1.08. Nothing held up.</li></ul>
+              </details>
+              
+              <div class="backtest-downloads"><a href="/downloads/backtests/wti-brent-oil.xlsx" download="wti-brent-oil.xlsx">Download Excel</a></div>
+            </article>
+            <article class="backtest-card" id="bt-14">
+              <h4>US Oil multi-strategy</h4>
+              <p class="backtest-summary">Six WTI strategies after costs and financing. No reliable edge.</p>
+              <p class="backtest-meta">WTICO_USD · daily, H4, H1 · Dec 17, 2021–Dec 17, 2026, plus a 10-year daily check from Dec 17, 2016</p>
+              <p class="backtest-status">Tested, not traded live</p>
+              <dl class="backtest-results"><div><dt>Trades</dt><dd>34</dd></div><div><dt>Win rate</dt><dd>38.2%</dd></div><div><dt>Net R</dt><dd>+3.6R</dd></div><div><dt>Max DD</dt><dd>8.3%</dd></div><div><dt>PF</dt><dd>1.24</dd></div></dl>
+              <p class="backtest-summary">Key results are daily Donchian after financing over 5 years, ending CA$3,093 from CA$3,000. 10 years: 74 trades, 37.8% win, +11.0R, ending CA$3,314, drawdown 8.5%, profit factor 1.32.</p>
+              <details>
+                <summary>How it runs</summary>
+                <ul><li>Strategies: daily Donchian 20 with EMA50 filter, 2× ATR stop, 3× ATR trailing; daily RSI(2) mean reversion; overnight-range breakout 09:00–14:00 ET; daily NR7; gold-style H1 trend pullback; H4 Donchian.</li><li>Sizing: start CA$3,000, 1% risk, whole barrels, 80% margin cap.</li><li>Best was daily Donchian after financing. No reliable edge.</li></ul>
+              </details>
+              <a class="backtest-chart-link" href="/downloads/backtests/charts/chart_usoil_strategies_backtest.png" target="_blank" rel="noopener"><img class="backtest-chart" src="/downloads/backtests/charts/chart_usoil_strategies_backtest.png" alt="US Oil six-strategy backtest equity curves and yearly R" loading="lazy"></a>
+              <div class="backtest-downloads"><a href="/downloads/backtests/us-oil-multi-strategy.xlsx" download="us-oil-multi-strategy.xlsx">Download Excel</a></div>
+            </article>
+            <article class="backtest-card" id="bt-15">
+              <h4>Nasdaq 100 strategies</h4>
+              <p class="backtest-summary">Best survivor was H1 Donchian 96 long-only. Verdict: not for live trading.</p>
+              <p class="backtest-meta">NAS100_USD · M15, H1, H4, daily · 5 years from Dec 17, 2021 and 10 years from Dec 17, 2016, to Dec 17, 2026</p>
+              <p class="backtest-status">Tested, not traded live</p>
+              <dl class="backtest-results"><div><dt>Trades</dt><dd>368</dd></div><div><dt>Win rate</dt><dd>39.4%</dd></div><div><dt>Net R</dt><dd>+28.7R</dd></div><div><dt>Max DD</dt><dd>10.1%</dd></div><div><dt>PF</dt><dd>1.21</dd></div></dl>
+              <p class="backtest-summary">Key results are H1 Donchian 96 long-only over 5 years, ending CA$3,885 from CA$3,000. 10 years: 782 trades, 40.3% win, +66.9R, ending CA$5,454, drawdown 18.2%, profit factor 1.24.</p>
+              <details>
+                <summary>How it runs</summary>
+                <ul><li>Strategies: gold-style H1 pullback, daily Donchian, daily RSI(2), NY opening-range breakout, H4 pullback rejection, daily NR7/inside bar, and wider Donchian and intraday searches.</li><li>Sizing: start CA$3,000, 1% risk, 80% margin cap.</li><li>Best: H1 Donchian 96 long-only, 2× ATR trailing, no fixed target. Verdict: not for live trading.</li></ul>
+              </details>
+              <a class="backtest-chart-link" href="/downloads/backtests/charts/chart_usnasdaq_strategies_backtest.png" target="_blank" rel="noopener"><img class="backtest-chart" src="/downloads/backtests/charts/chart_usnasdaq_strategies_backtest.png" alt="Nasdaq 100 strategy backtest equity curves and yearly R" loading="lazy"></a>
+              <div class="backtest-downloads"><a href="/downloads/backtests/nasdaq100-strategies.xlsx" download="nasdaq100-strategies.xlsx">Download Excel</a></div>
+            </article>
+            <article class="backtest-card" id="bt-16">
+              <h4>S&P 500 and US 30 strategies</h4>
+              <p class="backtest-summary">Same windows and strategy set as Nasdaq. Verdict: not for live trading.</p>
+              <p class="backtest-meta">SPX500_USD and US30_USD · same windows and sizing as Nasdaq</p>
+              <p class="backtest-status">Tested, not traded live</p>
+              <dl class="backtest-results"><div><dt>Trades</dt><dd>50</dd></div><div><dt>Win rate</dt><dd>84%</dd></div><div><dt>Net R</dt><dd>+7.4R</dd></div><div><dt>Max DD</dt><dd>1.2%</dd></div><div><dt>PF</dt><dd>2.76</dd></div></dl>
+              <p class="backtest-summary">Key results are the best S&amp;P 500 rule over 5 years: daily RSI(2) below 10, long only above SMA200. 10 years: 98 trades, 79.6% win, +10.0R, ending CA$3,300, drawdown 2.8%, profit factor 1.82. Best US 30: H1 Donchian, 5 years 318 trades, 38.7% win, +18.7R, drawdown 15.0%, profit factor 1.16; 10 years 691 trades, 39.9% win, +46.4R, drawdown 19.5%, profit factor 1.18.</p>
+              <details>
+                <summary>How it runs</summary>
+                <ul><li>Same windows, sizing, and strategy set as the Nasdaq tests. Start CA$3,000, 1% risk, 80% margin cap.</li><li>Best S&P 500: daily RSI(2) below 10, long only above SMA200, 3× ATR stop, exit above SMA5 or after 10 bars.</li><li>Best US 30: H1 Donchian. Verdict: not for live trading.</li></ul>
+              </details>
+              <a class="backtest-chart-link" href="/downloads/backtests/charts/chart_us_indices_spx500_us30_backtest.png" target="_blank" rel="noopener"><img class="backtest-chart" src="/downloads/backtests/charts/chart_us_indices_spx500_us30_backtest.png" alt="S&P 500 and US 30 strategy backtest equity curves and yearly R" loading="lazy"></a>
+              <div class="backtest-downloads"><a href="/downloads/backtests/sp500-us30-strategies.xlsx" download="sp500-us30-strategies.xlsx">Download Excel</a></div>
+            </article>
+            <article class="backtest-card" id="bt-17">
+              <h4>OANDA nightly scan-to-pullback</h4>
+              <p class="backtest-summary">Simulated nightly scan across 22 markets. The headline variant lost money and was not adopted.</p>
+              <p class="backtest-meta">22 forex, commodity, and index markets · daily and H4 · Dec 17, 2021–Dec 17, 2026</p>
+              <p class="backtest-status">Tested, not traded live</p>
+              <dl class="backtest-results"><div><dt>Trades</dt><dd>585</dd></div><div><dt>Win rate</dt><dd>29.9%</dd></div><div><dt>Net R</dt><dd>−16.5R</dd></div><div><dt>Max DD</dt><dd>53.8%</dd></div><div><dt>PF</dt><dd>0.96</dd></div></dl>
+              <p class="backtest-summary">Key results are variant A, 2.5R, 1% risk, max 2 positions: ending CA$2,376 (−20.8%) from CA$3,000. Without gold the run ended CA$1,952, profit factor 0.91.</p>
+              <details>
+                <summary>How it runs</summary>
+                <ul><li>Simulated scan at 9 PM PT Sunday–Thursday. A market qualifies with a daily EMA20/50 trend, daily ADX at least 25, H4 agreement, and spread at most 2.5% of daily ATR.</li><li>Variant A: first H4 rejection candle in the EMA20–50 zone. Variant B: limit at H4 EMA20, good for 24 hours. Stop 1.5× H4 ATR, target 2.5R or 3R, 30-bar time stop.</li><li>Sizing: start CA$3,000, 1% or 0.75% risk, one position per market, usually max 2–3 open. Not adopted.</li></ul>
+              </details>
+              <a class="backtest-chart-link" href="/downloads/backtests/charts/chart_oanda_scan_pullback_backtest.png" target="_blank" rel="noopener"><img class="backtest-chart" src="/downloads/backtests/charts/chart_oanda_scan_pullback_backtest.png" alt="OANDA scan-to-pullback backtest equity curves and R by category and year" loading="lazy"></a>
+              <div class="backtest-downloads"><a href="/downloads/backtests/oanda-nightly-scan-pullback.xlsx" download="oanda-nightly-scan-pullback.xlsx">Download Excel</a><a href="/downloads/backtests/oanda-nightly-scan-variants.csv" download="oanda-nightly-scan-variants.csv">Download variants CSV</a></div>
+            </article>
+          </div>
+        </div>
       </section>
     </div>
   </section>
