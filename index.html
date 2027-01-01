@@ -804,26 +804,33 @@
     .btn, .chevron, .tab { transition: none; }
     body::before { animation: none; transform: none; inset: 0; }
   }
-  /* Dark navy scrim over the banana field so the hero reads cleanly. */
+  /* Light wash over the banana field. The hero keeps the fruit visible. */
   body::after {
     content: "";
     position: fixed;
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background: linear-gradient(180deg, rgba(8, 22, 40, 0.42) 0%, rgba(8, 22, 40, 0.28) 38%, rgba(8, 22, 40, 0.36) 100%);
+    background: linear-gradient(180deg, rgba(8, 22, 40, 0.22) 0%, rgba(8, 22, 40, 0.12) 38%, rgba(8, 22, 40, 0.18) 100%);
   }
   .hero { background: transparent; animation: none; }
   .hero-shade {
     position: absolute; inset: 0; z-index: 1; pointer-events: none;
     background:
-      linear-gradient(180deg, rgba(7, 20, 38, 0.88) 0%, rgba(8, 24, 44, 0.82) 48%, rgba(7, 20, 38, 0.78) 78%, rgba(7, 20, 38, 0.42) 100%);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+      linear-gradient(180deg, rgba(7, 20, 38, 0.28) 0%, rgba(8, 24, 44, 0.16) 46%, rgba(7, 20, 38, 0.22) 100%);
   }
   .hero::before, .hero::after { display: none; }
   .hero .hero-inner { position: relative; z-index: 2; }
-  .hero h1, .hero .hello, .hero .role, .hero .loc, .hero .hero-intro { text-shadow: 0 2px 14px rgba(0,0,0,.5); }
+  .hero-copy {
+    background: rgba(7, 20, 38, 0.52);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 18px;
+    padding: 14px 16px 12px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+  }
+  .hero h1, .hero .hello, .hero .role, .hero .loc, .hero .hero-intro {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55), 0 2px 12px rgba(0, 0, 0, 0.35);
+  }
 
   /* ——— Install app (PWA) ——— */
   .btn-install[hidden], .ios-install-hint[hidden] { display: none !important; }
@@ -1429,14 +1436,16 @@
           <img class="avatar" src="photo.jpg" alt="Kevin Mandin" width="176" height="176">
         </div>
         <div>
-          <p class="hello">Hi, I’m</p>
-          <h1>Kevin Mandin</h1>
-          <p class="role">99% Human | 1% AI Friends 🤖</p>
-          <p class="hero-intro">Certified human. I eat bananas, occasionally forget passwords, and occasionally ask my AI friends for help. Robots can do many things, but can they enjoy a good banana? 🍌</p>
-          <p class="loc">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-            Richmond, BC, Canada
-          </p>
+          <div class="hero-copy">
+            <p class="hello">Hi, I’m</p>
+            <h1>Kevin Mandin</h1>
+            <p class="role">99% Human | 1% AI Friends 🤖</p>
+            <p class="hero-intro">Certified human. I eat bananas, occasionally forget passwords, and occasionally ask my AI friends for help. Robots can do many things, but can they enjoy a good banana? 🍌</p>
+            <p class="loc">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              Richmond, BC, Canada
+            </p>
+          </div>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#experience">View my experience</a>
             <a class="btn btn-ghost" href="https://www.linkedin.com/in/kmandin" target="_blank" rel="noopener">
