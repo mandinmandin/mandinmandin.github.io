@@ -24,7 +24,7 @@ The page includes:
 | Learning | `#learning` | What he's learning |
 | Markets | `#markets` | Trending Stocks on X, the markets he follows, a not-financial-advice note, and the free backtest downloads |
 | Videos | `#videos` | B.C. Life and Gambit Kingx |
-| Lifestyle | `#lifestyle` | Sports and games, staying active, and cooking at home |
+| Lifestyle | `#lifestyle` | Sports and games, staying active, cooking at home, and 10 easy Filipino favourites |
 | Connect | `#connect` | Socials, Discord, ask-me list, the connect popup |
 
 Older hashes still open the right tab: `#experience`, `#skills`, and `#education` open Work and move to that block. `#top` opens About. `#lab` opens Learning. `#sports`, `#games`, `#fitness`, and `#kitchen` open Lifestyle and move to that block. Arrow keys move between tabs once focus is on the tab bar.
@@ -53,11 +53,11 @@ The site is an installable web app. `index.html` registers `sw.js` on HTTPS and 
 - `skyline.mp4` is never cached. Range requests go straight to the network.
 - Later requests for `manifest.webmanifest`, `sw.js`, and anything else use ordinary browser fetching.
 
-`CACHE_VERSION` at the top of `sw.js` (currently `km-pwa-v20`) is the cache name. **When a cached file changes, bump `CACHE_VERSION`.** The cached files are the `PRECACHE` list: `index.html`, `photo.jpg`, `bananas-field.jpg`, the five icon files, and `manifest.webmanifest`. A push that changes one of those files without a new version leaves returning visitors on the old copies. `bananas.jpg`, `kangkong.jpg`, `ocean.jpg`, `maple-leaf.jpg`, `skyline.mp4`, `skyline-poster.jpg`, this README, and `.cursor/rules/site.mdc` are not in that cache.
+`CACHE_VERSION` at the top of `sw.js` (currently `km-pwa-v22`) is the cache name. **When a cached file changes, bump `CACHE_VERSION`.** The cached files are the `PRECACHE` list: `index.html`, `photo.jpg`, `bananas-field.jpg`, the five icon files, and `manifest.webmanifest`. A push that changes one of those files without a new version leaves returning visitors on the old copies. `bananas.jpg`, `kangkong.jpg`, `ocean.jpg`, `maple-leaf.jpg`, `skyline.mp4`, `skyline-poster.jpg`, this README, and `.cursor/rules/site.mdc` are not in that cache.
 
 ### Other files in the repo
 
-`photo.jpg` is the headshot. `bananas.jpg` is the packed banana photo, and `bananas-field.jpg` is the tall full-page background made from it. `kangkong.jpg`, `ocean.jpg`, `maple-leaf.jpg`, `skyline.mp4`, and `skyline-poster.jpg` remain from earlier heroes and are not used by the page.
+`photo.jpg` is the headshot. `bananas.jpg` is the packed banana photo, and `bananas-field.jpg` is the tall full-page background made from it. The `kitchen/` folder holds the illustrated dish photos for the Filipino favourites cards. `kangkong.jpg`, `ocean.jpg`, `maple-leaf.jpg`, `skyline.mp4`, and `skyline-poster.jpg` remain from earlier heroes and are not used by the page.
 
 There are no backup copies, draft pages, or preview HTML files in the repository. The git history only contains the live page and its assets.
 

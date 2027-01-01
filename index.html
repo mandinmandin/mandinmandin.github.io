@@ -1295,10 +1295,9 @@
   .stack-actions .discord-soon { flex-basis: 100%; justify-content: flex-start; margin: 0; }
   .card .stack-actions { margin-top: 4px; }
 
-  .link-cards, .plate-grid, .now-grid, .split { display: grid; gap: 12px; }
+  .link-cards, .now-grid, .split { display: grid; gap: 12px; }
   @media (min-width: 720px) {
     .link-cards, .now-grid, .split { grid-template-columns: 1fr 1fr; }
-    .plate-grid { grid-template-columns: 1fr 1fr 1fr; }
   }
   a.out-card {
     display: flex;
@@ -1317,49 +1316,72 @@
   a.out-card span { color: var(--muted); font-size: 0.95rem; }
   .out-go { color: var(--teal-soft) !important; font-weight: 700; }
 
-  .now-card, .plate-card {
+  .now-card {
     background: var(--surface-2);
     border: 1px solid var(--line);
     border-radius: 14px;
     padding: 16px 18px;
   }
-  .plate-card h3, .now-card h3 { margin: 0 0 6px; font-size: 1.15rem; }
-  .plate-card p, .now-card p { margin: 0; color: var(--muted); }
-  .plate-art {
-    position: relative;
-    height: 168px;
-    margin: -4px -4px 12px;
-    border-radius: 12px;
-    border: 1px dashed var(--line);
-    background:
-      radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.28), transparent 42%),
-      linear-gradient(160deg, var(--icon-bg), var(--surface));
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  .now-card h3 { margin: 0 0 6px; font-size: 1.15rem; }
+  .now-card p { margin: 0; color: var(--muted); }
+
+  .recipe-intro { margin: 0 0 8px; }
+  .recipe-note { margin: 0 0 16px; color: var(--muted); font-size: 0.92rem; }
+  .recipe-grid {
+    display: grid;
+    gap: 14px;
+  }
+  @media (min-width: 720px) {
+    .recipe-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .recipe-card {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 14px;
     overflow: hidden;
   }
-  .plate-flag {
-    position: absolute;
-    left: 10px;
-    top: 10px;
-    padding: 3px 8px;
-    border-radius: 999px;
-    background: var(--surface);
-    color: var(--chip-text);
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
-  .plate-card .plate-photo {
+  .recipe-card img {
     width: 100%;
-    height: 168px;
+    height: auto;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
-    border-radius: 12px;
     display: block;
-    margin-bottom: 12px;
+    background: var(--icon-bg);
   }
+  .recipe-body { padding: 14px 16px 16px; }
+  .recipe-card h3 {
+    margin: 0 0 6px;
+    font-size: 1.15rem;
+    color: var(--navy);
+  }
+  .recipe-card .recipe-desc { margin: 0 0 8px; color: var(--text); }
+  .recipe-time {
+    margin: 0 0 10px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .recipe-card details {
+    border-top: 1px solid var(--line);
+    padding-top: 8px;
+  }
+  .recipe-card summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--teal-soft);
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+  }
+  .recipe-card details p,
+  .recipe-card details ul,
+  .recipe-card details ol {
+    margin: 8px 0 0;
+    color: var(--text);
+  }
+  .recipe-card details ul,
+  .recipe-card details ol { padding-left: 1.15rem; }
+  .recipe-card details li { margin: 0 0 4px; }
   @media (prefers-reduced-motion: reduce) {
     .tab { transition: none; }
   }
@@ -1825,6 +1847,193 @@
         <section class="card reveal">
           <h2>What I'm cooking</h2>
           <p class="lede">I cook at home, and I try to keep the plate balanced. Salmon with vegetables, and berries, is the kind of meal I like to make.</p>
+        </section>
+        <section class="card reveal" aria-labelledby="filipino-favourites-heading">
+          <h2 id="filipino-favourites-heading">10 easy Filipino favourites</h2>
+          <p class="lede recipe-intro">Familiar home dishes, with the usual ingredients and a short method. Open a card for the steps.</p>
+          <p class="recipe-note">Photos are illustrations.</p>
+          <div class="recipe-grid">
+            <article class="recipe-card">
+              <img src="kitchen/adobo.jpg" alt="Chicken adobo in a dark soy and vinegar sauce with garlic and bay leaves, served with rice" width="800" height="600" loading="lazy">
+              <div class="recipe-body">
+                <h3>Chicken Adobo</h3>
+                <p class="recipe-desc">Chicken braised in soy sauce, vinegar, garlic, and bay leaves until the sauce is savory and lightly sour.</p>
+                <p class="recipe-time">About 50 minutes</p>
+                <details>
+                  <summary>Ingredients and steps</summary>
+                  <p>Chicken thighs, soy sauce, cane vinegar, garlic, bay leaves, and peppercorns.</p>
+                  <ol>
+                    <li>Combine the chicken with soy sauce, vinegar, crushed garlic, bay leaves, and peppercorns.</li>
+                    <li>Simmer until the chicken is tender.</li>
+                    <li>Uncover and reduce the sauce until it coats the chicken.</li>
+                    <li>Serve with rice.</li>
+                  </ol>
+                </details>
+              </div>
+            </article>
+            <article class="recipe-card">
+              <img src="kitchen/sinigang.jpg" alt="Bowl of pork sinigang with tamarind broth, tomato, radish, long beans, and greens" width="800" height="600" loading="lazy">
+              <div class="recipe-body">
+                <h3>Sinigang na Baboy</h3>
+                <p class="recipe-desc">Pork soup soured with tamarind, with tomato, radish, and greens in a clear broth.</p>
+                <p class="recipe-time">About 1 hour 15 minutes</p>
+                <details>
+                  <summary>Ingredients and steps</summary>
+                  <p>Pork belly or ribs, tamarind or sinigang mix, tomato, onion, radish, long beans, kangkong or spinach, and fish sauce.</p>
+                  <ol>
+                    <li>Simmer the pork with onion and tomato until the meat is tender.</li>
+                    <li>Add the souring agent and taste the broth.</li>
+                    <li>Add radish and long beans, then the leafy greens at the end.</li>
+                    <li>Season with fish sauce and serve hot.</li>
+                  </ol>
+                </details>
+              </div>
+            </article>
+            <article class="recipe-card">
+              <img src="kitchen/tinola.jpg" alt="Chicken tinola soup with ginger, green papaya, and leafy greens in a light broth" width="800" height="600" loading="lazy">
+              <div class="recipe-body">
+                <h3>Chicken Tinola</h3>
+                <p class="recipe-desc">Ginger chicken soup with green papaya or chayote and leafy greens in a light broth.</p>
+                <p class="recipe-time">About 45 minutes</p>
+                <details>
+                  <summary>Ingredients and steps</summary>
+                  <p>Chicken, ginger, onion, garlic, fish sauce, green papaya or chayote, and chili leaves or malunggay.</p>
+                  <ol>
+                    <li>Sauté ginger, onion, and garlic, then add the chicken.</li>
+                    <li>Pour in water and simmer until the chicken is cooked.</li>
+                    <li>Add papaya or chayote and cook until tender.</li>
+                    <li>Season with fish sauce, add the leaves, and serve.</li>
+                  </ol>
+                </details>
+              </div>
+            </article>
+            <article class="recipe-card">
+              <img src="kitchen/arroz-caldo.jpg" alt="Bowl of arroz caldo, ginger chicken rice porridge topped with egg, scallions, and fried garlic" width="800" height="600" loading="lazy">
+              <div class="recipe-body">
+                <h3>Arroz Caldo</h3>
+                <p class="recipe-desc">Ginger chicken rice porridge, finished with egg, scallions, and fried garlic.</p>
+                <p class="recipe-time">About 50 minutes</p>
+                <details>
+                  <summary>Ingredients and steps</summary>
+                  <p>Rice, chicken, ginger, garlic, onion, fish sauce, egg, and scallions.</p>
+                  <ol>
+                    <li>Sauté garlic, onion, and ginger, then add the chicken.</li>
+                    <li>Stir in the rice and water or broth, and simmer until the rice breaks down into porridge.</li>
+                    <li>Season with fish sauce.</li>
+                    <li>Top with egg, scallions, and fried garlic.</li>
+                  </ol>
+                </details>
+              </div>
+            </article>
+            <article class="recipe-card">
+              <img src="kitchen/bistek.jpg" alt="Bistek Tagalog: beef slices in soy and calamansi sauce topped with onion rings, served with rice" width="800" height="600" loading="lazy">
+              <div class="recipe-body">
+                <h3>Bistek Tagalog</h3>
+                <p class="recipe-desc">Thin beef slices simmered in soy sauce and calamansi, topped with onion rings.</p>
+                <p class="recipe-time">About 40 minutes</p>
+                <details>
+                  <summary>Ingredients and steps</summary>
+                  <p>Beef sirloin, soy sauce, calamansi or lemon, onion, garlic, and pepper.</p>
+                  <ol>
+                    <li>Marinate the beef in soy sauce, calamansi, garlic, and pepper.</li>
+                    <li>Sear the beef, then set it aside.</li>
+                    <li>Soften the onions in the pan and return the beef with the marinade.</li>
+                    <li>Simmer until the sauce reduces, and serve with rice.</li>
+                  </ol>
+                </details>
+              </div>
+            </article>
+            <article class="recipe-card">
+              <img src="kitchen/pancit-canton.jpg" alt="Pancit Canton stir-fried noodles with shrimp, chicken, cabbage, carrots, and snow peas" width="800" height="600" loading="lazy">
+              <div class="recipe-body">
+                <h3>Pancit Canton</h3>
+                <p class="recipe-desc">Stir-fried egg noodles with vegetables, chicken or pork, and shrimp in a savory soy sauce.</p>
+                <p class="recipe-time">About 30 minutes</p>
+                <details>
+                  <summary>Ingredients and steps</summary>
+                  <p>Canton noodles, chicken or pork, shrimp, cabbage, carrots, garlic, onion, and soy sauce.</p>
+                  <ol>
+                    <li>Soak or boil the noodles until just tender, then drain.</li>
+                    <li>Stir-fry garlic, onion, meat, and shrimp.</li>
+                    <li>Add the vegetables, then the noodles and soy sauce.</li>
+                    <li>Toss until heated through and serve.</li>
+                  </ol>
+                </details>
+              </div>
+            </article>
+            <article class="recipe-card">
+              <img src="kitchen/tortang-talong.jpg" alt="Tortang talong, a grilled eggplant omelette, served with rice and a small dish of sauce" width="800" height="600" loading="lazy">
+              <div class="recipe-body">
+                <h3>Tortang Talong</h3>
+                <p class="recipe-desc">Grilled eggplant, peeled and flattened, then dipped in egg and fried.</p>
+                <p class="recipe-time">About 25 minutes</p>
+                <details>
+                  <summary>Ingredients and steps</summary>
+                  <p>Eggplant, eggs, salt, and cooking oil.</p>
+                  <ol>
+                    <li>Grill or broil the eggplant until the skin is charred and the flesh is soft.</li>
+                    <li>Peel it, leaving the stem, and flatten the flesh with a fork.</li>
+                    <li>Dip it in beaten egg seasoned with salt.</li>
+                    <li>Fry until the egg is set and golden.</li>
+                  </ol>
+                </details>
+              </div>
+            </article>
+            <article class="recipe-card">
+              <img src="kitchen/ginisang-monggo.jpg" alt="Bowl of ginisang monggo, mung bean stew with greens and crisp pork crackling" width="800" height="600" loading="lazy">
+              <div class="recipe-body">
+                <h3>Ginisang Monggo</h3>
+                <p class="recipe-desc">Mung bean stew with garlic, tomato, and greens, often finished with pork or shrimp.</p>
+                <p class="recipe-time">About 1 hour</p>
+                <details>
+                  <summary>Ingredients and steps</summary>
+                  <p>Mung beans, garlic, onion, tomato, pork or shrimp, fish sauce, and spinach or malunggay.</p>
+                  <ol>
+                    <li>Boil the mung beans until soft.</li>
+                    <li>Sauté garlic, onion, and tomato, then add the pork or shrimp.</li>
+                    <li>Combine with the beans and simmer.</li>
+                    <li>Season with fish sauce, stir in the greens, and serve.</li>
+                  </ol>
+                </details>
+              </div>
+            </article>
+            <article class="recipe-card">
+              <img src="kitchen/sinangag.jpg" alt="Sinangag garlic fried rice with scallions, served with a fried egg" width="800" height="600" loading="lazy">
+              <div class="recipe-body">
+                <h3>Sinangag</h3>
+                <p class="recipe-desc">Day-old rice fried with plenty of garlic until the grains are separate and toasty.</p>
+                <p class="recipe-time">About 15 minutes</p>
+                <details>
+                  <summary>Ingredients and steps</summary>
+                  <p>Day-old cooked rice, garlic, oil, and salt.</p>
+                  <ol>
+                    <li>Mince the garlic and fry it in oil until golden.</li>
+                    <li>Add the cold rice and break up any clumps.</li>
+                    <li>Toss over medium-high heat until the rice is hot.</li>
+                    <li>Season with salt and serve.</li>
+                  </ol>
+                </details>
+              </div>
+            </article>
+            <article class="recipe-card">
+              <img src="kitchen/giniling.jpg" alt="Giniling: ground meat simmered with potatoes, carrots, and peas in tomato sauce, served with rice" width="800" height="600" loading="lazy">
+              <div class="recipe-body">
+                <h3>Giniling</h3>
+                <p class="recipe-desc">Ground pork or beef simmered with potatoes, carrots, and tomato in a light savory sauce.</p>
+                <p class="recipe-time">About 35 minutes</p>
+                <details>
+                  <summary>Ingredients and steps</summary>
+                  <p>Ground pork or beef, potato, carrot, onion, garlic, tomato sauce, soy sauce, and peas.</p>
+                  <ol>
+                    <li>Sauté garlic and onion, then brown the ground meat.</li>
+                    <li>Add potato and carrot with tomato sauce and a splash of water.</li>
+                    <li>Simmer until the vegetables are tender.</li>
+                    <li>Season with soy sauce, add the peas, and serve with rice.</li>
+                  </ol>
+                </details>
+              </div>
+            </article>
+          </div>
         </section>
       </div>
     </div>
